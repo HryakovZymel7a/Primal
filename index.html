@@ -20,14 +20,13 @@
 
   <style>
     :root {
-      --bg-panel: rgba(18, 23, 21, 0.56);
-      --border-panel: rgba(214, 226, 219, 0.14);
+      --bg-panel: rgba(18, 23, 21, 0.72);
+      --border-panel: rgba(214, 226, 219, 0.18);
       --text-main: #e8eee9;
-      --text-dim: rgba(232, 238, 233, 0.65);
+      --text-dim: rgba(232, 238, 233, 0.68);
       --hp-color: #b84b46;
       --stamina-color: #c79c49;
       --hunger-color: #719a63;
-      --accent: #d4ddd7;
     }
 
     * {
@@ -67,8 +66,8 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at 50% 42%, rgba(34, 44, 39, 0.92), rgba(14, 18, 16, 0.98));
-      transition: opacity 0.45s ease;
+      background: radial-gradient(circle at 50% 42%, rgba(34, 44, 39, 0.94), rgba(14, 18, 16, 0.98));
+      transition: opacity 0.4s ease;
     }
 
     #overlay.hidden {
@@ -92,7 +91,7 @@
     }
 
     .title-card p {
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       font-size: 13px;
       line-height: 1.5;
       color: var(--text-dim);
@@ -101,7 +100,7 @@
     .load-track {
       width: 100%;
       height: 3px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -118,16 +117,16 @@
       font-size: 12px;
       color: var(--text-dim);
       min-height: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     #btn-start {
       display: none;
       width: 100%;
       padding: 13px 20px;
-      border: 1px solid rgba(218, 232, 223, 0.28);
+      border: 1px solid rgba(218, 232, 223, 0.3);
       border-radius: 10px;
-      background: rgba(218, 232, 223, 0.12);
+      background: rgba(218, 232, 223, 0.14);
       color: #f1f6f2;
       font-family: inherit;
       font-size: 14px;
@@ -138,11 +137,67 @@
     }
 
     #btn-start:active {
-      background: rgba(218, 232, 223, 0.22);
+      background: rgba(218, 232, 223, 0.24);
       transform: scale(0.985);
     }
 
-    /* HUD */
+    /* Диагностический экран при потере WebGL */
+    #error-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(14, 18, 16, 0.96);
+      text-align: center;
+    }
+
+    #error-overlay.visible {
+      display: flex;
+    }
+
+    .error-box {
+      max-width: 360px;
+      width: 100%;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(26, 33, 30, 0.92);
+      border: 1px solid rgba(214, 226, 219, 0.2);
+    }
+
+    .error-box h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f0d7d5;
+    }
+
+    #error-details {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-dim);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    #btn-reload {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid rgba(218, 232, 223, 0.28);
+      border-radius: 9px;
+      background: rgba(218, 232, 223, 0.14);
+      color: #f1f6f2;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* HUD (без backdrop-filter для стабильности мобильного WebGL) */
     #hud {
       position: fixed;
       inset: 0;
@@ -170,8 +225,6 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-panel);
       border-radius: 10px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
     .stat-row {
@@ -184,13 +237,13 @@
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .stat-bar {
       flex: 1;
       height: 6px;
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -220,8 +273,6 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-panel);
       border-radius: 10px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
     .logs-panel svg {
@@ -254,14 +305,26 @@
       border: 1px solid var(--border-panel);
       border-radius: 10px;
       color: var(--text-main);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       cursor: pointer;
     }
 
     #btn-audio svg {
       width: 18px;
       height: 18px;
+    }
+
+    #fps-badge {
+      position: absolute;
+      top: max(60px, calc(env(safe-area-inset-top) + 48px));
+      right: max(12px, env(safe-area-inset-right));
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(18, 23, 21, 0.55);
+      border: 1px solid rgba(214, 226, 219, 0.12);
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(232, 238, 233, 0.72);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Прицел и индикатор дерева */
@@ -273,8 +336,8 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: rgba(240, 245, 241, 0.72);
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      background: rgba(240, 245, 241, 0.78);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.42);
       transition: transform 0.12s ease, background-color 0.12s ease;
     }
 
@@ -305,14 +368,14 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(242, 246, 243, 0.9);
+      color: rgba(242, 246, 243, 0.92);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
     }
 
     .tree-hp-track {
       width: 64px;
       height: 3px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -331,8 +394,8 @@
       transform: translateX(-50%) translateY(-6px);
       padding: 6px 12px;
       border-radius: 8px;
-      background: rgba(16, 21, 19, 0.72);
-      border: 1px solid rgba(214, 226, 219, 0.16);
+      background: rgba(16, 21, 19, 0.82);
+      border: 1px solid rgba(214, 226, 219, 0.18);
       font-size: 12px;
       font-weight: 500;
       color: var(--text-main);
@@ -364,10 +427,8 @@
       width: 118px;
       height: 118px;
       border-radius: 50%;
-      background: rgba(18, 24, 21, 0.34);
-      border: 1.5px solid rgba(226, 236, 230, 0.24);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(18, 24, 21, 0.45);
+      border: 1.5px solid rgba(226, 236, 230, 0.26);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -378,15 +439,15 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: rgba(226, 236, 230, 0.42);
-      border: 1.5px solid rgba(242, 248, 244, 0.65);
+      background: rgba(226, 236, 230, 0.46);
+      border: 1.5px solid rgba(242, 248, 244, 0.7);
       transform: translate(0px, 0px);
       transition: background-color 0.12s ease;
     }
 
     #joy-knob.sprint {
-      background: rgba(210, 174, 96, 0.6);
-      border-color: rgba(244, 224, 170, 0.9);
+      background: rgba(210, 174, 96, 0.65);
+      border-color: rgba(244, 224, 170, 0.92);
     }
 
     .action-buttons {
@@ -415,11 +476,9 @@
       justify-content: center;
       gap: 3px;
       border-radius: 50%;
-      background: rgba(18, 24, 21, 0.5);
-      border: 1.5px solid rgba(224, 236, 229, 0.28);
+      background: rgba(18, 24, 21, 0.65);
+      border: 1.5px solid rgba(224, 236, 229, 0.3);
       color: var(--text-main);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       cursor: pointer;
       transition: transform 0.08s ease, background-color 0.08s ease;
     }
@@ -427,7 +486,7 @@
     .act-btn:active,
     .act-btn.active {
       transform: scale(0.93);
-      background: rgba(224, 236, 229, 0.24);
+      background: rgba(224, 236, 229, 0.28);
     }
 
     .act-btn span {
@@ -435,7 +494,7 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     #btn-chop {
@@ -498,6 +557,15 @@
     </div>
   </div>
 
+  <!-- Экран диагностики WebGL -->
+  <div id="error-overlay">
+    <div class="error-box">
+      <h2>WebGL-контекст остановлен</h2>
+      <p id="error-details"></p>
+      <button id="btn-reload" type="button">Перезагрузить</button>
+    </div>
+  </div>
+
   <!-- HUD -->
   <div id="hud">
     <div class="hud-top">
@@ -552,6 +620,8 @@
       </div>
     </div>
 
+    <div id="fps-badge">-- FPS</div>
+
     <div id="reticle"></div>
     <div id="target-info">
       <div id="target-name">Сосна</div>
@@ -599,19 +669,63 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // =========================================================================
-    // 1. БАЗОВАЯ НАСТРОЙКА СЦЕНЫ, КАМЕРЫ И РЕНДЕРЕРА
+    // 1. БАЗОВАЯ НАСТРОЙКА СЦЕНЫ И МОБИЛЬНАЯ ОПТИМИЗАЦИЯ WEBGL
     // =========================================================================
     const canvas = document.getElementById('game-canvas');
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const errorOverlay = document.getElementById('error-overlay');
+    const errorDetails = document.getElementById('error-details');
+    document.getElementById('btn-reload').addEventListener('click', () => location.reload());
+
+    const diag = {
+      pineATris: 0,
+      pineBTris: 0,
+      grassVariants: 0,
+      grassTotal: 0,
+      treesTotal: 0,
+      contextLost: false
+    };
+
+    function showFatalError(msg) {
+      errorDetails.textContent =
+        `${msg}\n\n` +
+        `Сосна A: ${diag.pineATris} тр./шт | Сосна B: ${diag.pineBTris} тр./шт\n` +
+        `Деревьев: ${diag.treesTotal} | Травы: ${diag.grassTotal} (${diag.grassVariants} вар.)`;
+      errorOverlay.classList.add('visible');
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: false,
+        depth: true,
+        stencil: false,
+        preserveDrawingBuffer: false,
+        powerPreference: 'high-performance'
+      });
+    } catch (e) {
+      showFatalError(`Не удалось инициализировать WebGL: ${e.message}`);
+      throw e;
+    }
+
+    const MAX_PIXEL_RATIO = 1.5;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      diag.contextLost = true;
+      showFatalError('Видеочип телефона сбросил WebGL-контекст (нехватка видеопамяти или таймаут кадра).');
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+      diag.contextLost = false;
+      errorOverlay.classList.remove('visible');
+    });
 
     const scene = new THREE.Scene();
     const FOG_COLOR = 0x8fa399;
@@ -621,23 +735,19 @@
     const camera = new THREE.PerspectiveCamera(
       68,
       window.innerWidth / window.innerHeight,
-      0.05,
+      0.06,
       160
     );
     camera.rotation.order = 'YXZ';
     scene.add(camera);
 
-    // Мягкий естественный свет хмурого хвойного леса
-    const hemiLight = new THREE.HemisphereLight(0xc2d4cc, 0x3b4235, 0.92);
+    // Мягкий естественный свет хвойного леса (2 лёгких источника)
+    const hemiLight = new THREE.HemisphereLight(0xc4d6ce, 0x3b4235, 0.96);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff1d8, 1.45);
+    const sunLight = new THREE.DirectionalLight(0xfff1d8, 1.38);
     sunLight.position.set(45, 78, 32);
     scene.add(sunLight);
-
-    const fillLight = new THREE.DirectionalLight(0x8ba59e, 0.35);
-    fillLight.position.set(-40, 25, -45);
-    scene.add(fillLight);
 
     // =========================================================================
     // 2. МАТЕМАТИКА РЕЛЬЕФА, ТРОПИНКИ И РУЧЬЯ
@@ -645,12 +755,10 @@
     const TERRAIN_SIZE = 250;
     const HALF_WORLD = TERRAIN_SIZE * 0.5 - 6;
 
-    // Линия тропинки по X от Z
     function getTrailX(z) {
       return Math.sin(z * 0.042) * 7.5 + Math.cos(z * 0.018) * 3.2 - 1.5;
     }
 
-    // Линия ручья по X от Z
     function getCreekX(z) {
       return 22 + Math.sin(z * 0.036 + 0.8) * 11 + Math.cos(z * 0.019) * 5;
     }
@@ -660,19 +768,16 @@
       return t * t * (3 - 2 * t);
     }
 
-    // Единая детерминированная высота террейна (y = 0 ровно в точке спавна)
     function getTerrainHeight(x, z) {
       const h1 = Math.sin(x * 0.032) * Math.cos(z * 0.029) * 3.8;
       const h2 = Math.sin(x * 0.075 + 1.4) * Math.sin(z * 0.068 - 0.7) * 1.35;
       const h3 = Math.cos((x + z) * 0.018) * 2.2;
       let h = h1 + h2 + h3;
 
-      // Пологая поляна у старта
       const distSpawn = Math.hypot(x, z);
       const clearingFactor = smoothstep(5, 22, distSpawn);
       h *= 0.22 + 0.78 * clearingFactor;
 
-      // Русло ручья (плавное понижение)
       const distCreek = Math.abs(x - getCreekX(z));
       const creekDip = (1 - smoothstep(1.8, 8.5, distCreek)) * 2.3;
       h -= creekDip;
@@ -680,7 +785,6 @@
       return h;
     }
 
-    // Детерминированный генератор случайных чисел для аккуратной рассадки
     let rngSeed = 421337;
     function rand() {
       rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0;
@@ -688,6 +792,10 @@
     }
     function randRange(min, max) {
       return min + rand() * (max - min);
+    }
+
+    function nextFrame() {
+      return new Promise((resolve) => requestAnimationFrame(resolve));
     }
 
     // =========================================================================
@@ -710,7 +818,6 @@
         this.masterGain.gain.value = 0.65;
         this.masterGain.connect(this.ctx.destination);
 
-        // Фоновый шум ветра в соснах
         const bufferSize = this.ctx.sampleRate * 3;
         const noiseBuf = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
@@ -734,7 +841,6 @@
         const windGain = this.ctx.createGain();
         windGain.gain.value = 0.16;
 
-        // Медленная модуляция порывов ветра
         const lfo = this.ctx.createOscillator();
         const lfoGain = this.ctx.createGain();
         lfo.frequency.value = 0.11;
@@ -840,18 +946,18 @@
     };
 
     // =========================================================================
-    // 4. ЗАГРУЗКА ТЕКСТУР И МОДЕЛЕЙ С КОРРЕКТНОЙ ОБРАБОТКОЙ МАТЕРИАЛОВ
+    // 4. ПОСЛЕДОВАТЕЛЬНАЯ ЗАГРУЗКА АССЕТОВ И ЛЁГКИЕ МОБИЛЬНЫЕ МАТЕРИАЛЫ
     // =========================================================================
     const loadFill = document.getElementById('load-fill');
     const loadStatus = document.getElementById('load-status');
     const btnStart = document.getElementById('btn-start');
 
-    const totalAssets = 9;
-    let loadedAssets = 0;
+    const totalSteps = 11;
+    let doneSteps = 0;
 
-    function markAssetDone(label) {
-      loadedAssets++;
-      const pct = Math.min(100, Math.round((loadedAssets / totalAssets) * 100));
+    function markStepDone(label) {
+      doneSteps++;
+      const pct = Math.min(100, Math.round((doneSteps / totalSteps) * 100));
       loadFill.style.width = `${pct}%`;
       loadStatus.textContent = label;
     }
@@ -868,8 +974,8 @@
             tex.wrapT = THREE.RepeatWrapping;
             tex.repeat.set(repeatX, repeatY);
             tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-            markAssetDone(`Загружено: ${url.split('/').pop()}`);
+            tex.anisotropy = 1;
+            markStepDone(`Текстура: ${url.split('/').pop()}`);
             resolve(tex);
           },
           undefined,
@@ -885,7 +991,7 @@
             fallback.wrapT = THREE.RepeatWrapping;
             fallback.repeat.set(repeatX, repeatY);
             fallback.colorSpace = THREE.SRGBColorSpace;
-            markAssetDone(`Резерв: ${url.split('/').pop()}`);
+            markStepDone(`Резерв: ${url.split('/').pop()}`);
             resolve(fallback);
           }
         );
@@ -897,40 +1003,65 @@
         gltfLoader.load(
           url,
           (gltf) => {
-            markAssetDone(`Модель: ${label}`);
+            markStepDone(`Модель: ${label}`);
             resolve(gltf.scene);
           },
           undefined,
           (err) => {
             console.warn(`Не удалось загрузить модель (${url}):`, err);
-            markAssetDone(`Резерв модели: ${label}`);
+            markStepDone(`Резерв модели: ${label}`);
             resolve(null);
           }
         );
       });
     }
 
-    // Мягкая альфа-маска краёв для тропинки и берега ручья
+    // Конвертируем тяжёлые PBR-материалы окружения в лёгкий матовый MeshLambertMaterial
+    // Это снижает нагрузку на мобильный GPU в разы и сохраняет текстуры + alphaTest
+    function toFastMatteMaterial(origMat, opts = {}) {
+      const lambert = new THREE.MeshLambertMaterial({
+        color: origMat.color ? origMat.color.clone() : new THREE.Color(0xffffff),
+        map: origMat.map || null,
+        alphaMap: origMat.alphaMap || null,
+        vertexColors: Boolean(origMat.vertexColors),
+        side: opts.side !== undefined ? opts.side : origMat.side,
+        transparent: opts.transparent !== undefined ? opts.transparent : origMat.transparent,
+        alphaTest: opts.alphaTest !== undefined ? opts.alphaTest : origMat.alphaTest,
+        depthWrite: opts.depthWrite !== undefined ? opts.depthWrite : true
+      });
+      if (lambert.map) lambert.map.anisotropy = 1;
+      if (lambert.alphaMap) lambert.alphaMap.anisotropy = 1;
+      lambert.name = origMat.name || '';
+      lambert.needsUpdate = true;
+      return lambert;
+    }
+
+    function countGeometryTriangles(geometry) {
+      if (geometry.index) return Math.round(geometry.index.count / 3);
+      const pos = geometry.attributes.position;
+      return pos ? Math.round(pos.count / 3) : 0;
+    }
+
     function createEdgeFadeAlphaMap() {
       const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 16;
+      c.width = 64;
+      c.height = 8;
       const ctx = c.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 128, 0);
+      const grad = ctx.createLinearGradient(0, 0, 64, 0);
       grad.addColorStop(0.0, '#000000');
       grad.addColorStop(0.18, '#ffffff');
       grad.addColorStop(0.82, '#ffffff');
       grad.addColorStop(1.0, '#000000');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 128, 16);
+      ctx.fillRect(0, 0, 64, 8);
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.ClampToEdgeWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       return tex;
     }
 
-    // Нормализация модели: ставим основание ровно в y = 0 и масштабируем до нужной высоты
-    function extractNormalizedParts(modelScene, targetHeight, materialConfigurator) {
+    // Нормализация сосен: основание ровно на y = 0, высота targetHeight
+    function extractNormalizedPine(modelScene, targetHeight, isSmallPine) {
       modelScene.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(modelScene);
       const size = new THREE.Vector3();
@@ -944,48 +1075,142 @@
         .multiply(new THREE.Matrix4().makeTranslation(-center.x, -box.min.y, -center.z));
 
       const parts = [];
+      let totalTris = 0;
+
       modelScene.traverse((child) => {
         if (!child.isMesh || !child.geometry) return;
+
         const geom = child.geometry.clone();
         const bakedMatrix = normMatrix.clone().multiply(child.matrixWorld);
         geom.applyMatrix4(bakedMatrix);
         geom.computeBoundingSphere();
+        totalTris += countGeometryTriangles(geom);
 
-        let mat;
-        if (Array.isArray(child.material)) {
-          mat = child.material.map((m) => {
-            const c = m.clone();
-            if (materialConfigurator) materialConfigurator(c, child);
-            return c;
+        const convertPineMat = (m) => {
+          const name = m.name || '';
+          const lower = name.toLowerCase();
+          const isFoliage =
+            name === 'material' ||
+            name === 'Pine_s_1_Material' ||
+            lower.includes('pine') ||
+            lower.includes('leaf') ||
+            lower.includes('needle') ||
+            lower.includes('branch') ||
+            lower.includes('foliage') ||
+            m.transparent ||
+            Boolean(m.alphaMap) ||
+            (isSmallPine && name === '');
+
+          // Освобождаем ненужные для Lambert тяжёлые PBR-карты (normal/roughness/metalness)
+          if (m.normalMap) m.normalMap.dispose();
+          if (m.roughnessMap) m.roughnessMap.dispose();
+          if (m.metalnessMap) m.metalnessMap.dispose();
+          if (m.aoMap) m.aoMap.dispose();
+
+          if (isFoliage) {
+            return toFastMatteMaterial(m, {
+              alphaTest: 0.5,
+              transparent: false,
+              side: THREE.DoubleSide,
+              depthWrite: true
+            });
+          }
+          return toFastMatteMaterial(m, {
+            transparent: false,
+            alphaTest: 0,
+            depthWrite: true
           });
-        } else {
-          mat = child.material.clone();
-          if (materialConfigurator) materialConfigurator(mat, child);
-        }
+        };
 
+        const mat = Array.isArray(child.material)
+          ? child.material.map(convertPineMat)
+          : convertPineMat(child.material);
+
+        // Чистим исходный буфер после запекания
+        child.geometry.dispose();
         parts.push({ geometry: geom, material: mat });
       });
 
-      return { parts, originalSize: size, normalizedHeight: targetHeight };
+      return { parts, totalTris, normalizedHeight: targetHeight };
     }
 
-    // Резервная сосна, если .glb временно отсутствует
+    // ИСПРАВЛЕНИЕ ТРАВЫ: каждый отдельный пучок внутри grass_medium_01_1k.gltf
+    // центрируется сам по себе (min.y = 0, center XZ = 0), и общее число кочек
+    // делится между вариантами, вместо умножения на количество мешей в файле!
+    function extractGrassVariants(grassScene) {
+      grassScene.updateMatrixWorld(true);
+      const variants = [];
+
+      grassScene.traverse((child) => {
+        if (!child.isMesh || !child.geometry) return;
+
+        const geom = child.geometry.clone();
+        geom.applyMatrix4(child.matrixWorld);
+        geom.computeBoundingBox();
+
+        const box = geom.boundingBox;
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        if (size.y < 0.001) {
+          geom.dispose();
+          return;
+        }
+
+        const targetH = Math.max(0.32, Math.min(0.58, size.y));
+        const s = targetH / size.y;
+        const m = new THREE.Matrix4()
+          .makeScale(s, s, s)
+          .multiply(new THREE.Matrix4().makeTranslation(-center.x, -box.min.y, -center.z));
+        geom.applyMatrix4(m);
+        geom.computeBoundingSphere();
+
+        const convertGrassMat = (orig) => {
+          if (orig.normalMap) orig.normalMap.dispose();
+          if (orig.roughnessMap) orig.roughnessMap.dispose();
+          if (orig.metalnessMap) orig.metalnessMap.dispose();
+          if (orig.aoMap) orig.aoMap.dispose();
+          return toFastMatteMaterial(orig, {
+            alphaTest: 0.45,
+            transparent: false,
+            side: THREE.DoubleSide,
+            depthWrite: true
+          });
+        };
+
+        const mat = Array.isArray(child.material)
+          ? child.material.map(convertGrassMat)
+          : convertGrassMat(child.material);
+
+        const tris = countGeometryTriangles(geom);
+        child.geometry.dispose();
+        variants.push({ geometry: geom, material: mat, tris });
+      });
+
+      // Сортируем от самых лёгких и берём максимум 5 вариантов (экономим draw calls)
+      variants.sort((a, b) => a.tris - b.tris);
+      return variants.slice(0, 5);
+    }
+
     function createFallbackPineParts(height) {
-      const trunkGeo = new THREE.CylinderGeometry(0.14, 0.24, height * 0.48, 7);
+      const trunkGeo = new THREE.CylinderGeometry(0.14, 0.24, height * 0.48, 6);
       trunkGeo.translate(0, height * 0.24, 0);
-      const crownGeo = new THREE.ConeGeometry(height * 0.24, height * 0.68, 7);
+      const crownGeo = new THREE.ConeGeometry(height * 0.24, height * 0.68, 6);
       crownGeo.translate(0, height * 0.66, 0);
       return {
         parts: [
           {
             geometry: trunkGeo,
-            material: new THREE.MeshStandardMaterial({ color: 0x523e2e, roughness: 0.95 })
+            material: new THREE.MeshLambertMaterial({ color: 0x523e2e })
           },
           {
             geometry: crownGeo,
-            material: new THREE.MeshStandardMaterial({ color: 0x2c4731, roughness: 0.92 })
+            material: new THREE.MeshLambertMaterial({ color: 0x2c4731 })
           }
         ],
+        totalTris: 36,
         normalizedHeight: height
       };
     }
@@ -995,6 +1220,7 @@
     // =========================================================================
     const worldState = {
       started: false,
+      ready: false,
       hp: 100,
       stamina: 100,
       hunger: 100,
@@ -1020,11 +1246,16 @@
     const interactiveTrees = [];
     const woodChips = [];
     const droppedLogs = [];
+
     let barkMaterial = null;
     let woodEndMaterial = null;
     let plankMaterial = null;
 
-    // Топор от первого лица
+    // Общие переиспользуемые геометрии для пней и брёвен (ноль лишних аллокаций GPU)
+    const sharedStumpGeo = new THREE.CylinderGeometry(0.24, 0.30, 0.45, 8);
+    const sharedLogGeo = new THREE.CylinderGeometry(0.14, 0.15, 1.15, 8);
+    sharedLogGeo.rotateZ(Math.PI / 2);
+
     const axeRig = {
       pivot: new THREE.Group(),
       restPos: new THREE.Vector3(0.30, -0.31, -0.50),
@@ -1039,7 +1270,7 @@
     camera.add(axeRig.pivot);
 
     // =========================================================================
-    // 6. ПОСТРОЕНИЕ ОКРУЖЕНИЯ (ТЕРРЕЙН, ТРОПИНКА, РУЧЕЙ, КАМНИ)
+    // 6. ОКРУЖЕНИЕ (ТЕРРЕЙН 64x64, ТРОПИНКА, РУЧЕЙ, КАМНИ)
     // =========================================================================
     function buildRibbonGeometry(centerFn, width, zMin, zMax, segZ, segX, yOffset) {
       const geo = new THREE.BufferGeometry();
@@ -1081,8 +1312,8 @@
     }
 
     function buildTerrainAndPaths(textures) {
-      // Основной холмистый террейн 250x250
-      const groundGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 128, 128);
+      // Оптимизированная сетка террейна 64x64 (в 4 раза меньше вершин, чем 128x128)
+      const groundGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 64, 64);
       groundGeo.rotateX(-Math.PI / 2);
       const pos = groundGeo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -1092,49 +1323,40 @@
       }
       groundGeo.computeVertexNormals();
 
-      const groundMat = new THREE.MeshStandardMaterial({
-        map: textures.grassGround,
-        roughness: 0.96,
-        metalness: 0.0
-      });
-      const groundMesh = new THREE.Mesh(groundGeo, groundMat);
-      scene.add(groundMesh);
+      const groundMat = new THREE.MeshLambertMaterial({ map: textures.grassGround });
+      scene.add(new THREE.Mesh(groundGeo, groundMat));
 
       const edgeAlpha = createEdgeFadeAlphaMap();
 
       // Каменистая тропинка
-      const trailGeo = buildRibbonGeometry(getTrailX, 3.6, -110, 110, 140, 4, 0.04);
-      const trailMat = new THREE.MeshStandardMaterial({
+      const trailGeo = buildRibbonGeometry(getTrailX, 3.6, -110, 110, 72, 2, 0.05);
+      const trailMat = new THREE.MeshLambertMaterial({
         map: textures.rockyTrail,
         alphaMap: edgeAlpha,
         transparent: true,
-        roughness: 0.94,
-        metalness: 0.0,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2
       });
       scene.add(new THREE.Mesh(trailGeo, trailMat));
 
-      // Галечный берег и дно ручья
-      const creekBankGeo = buildRibbonGeometry(getCreekX, 9.2, -110, 110, 130, 5, 0.045);
-      const creekBankMat = new THREE.MeshStandardMaterial({
+      // Галечный берег ручья
+      const creekBankGeo = buildRibbonGeometry(getCreekX, 9.2, -110, 110, 68, 3, 0.055);
+      const creekBankMat = new THREE.MeshLambertMaterial({
         map: textures.pebbles,
         alphaMap: edgeAlpha,
         transparent: true,
-        roughness: 0.92,
-        metalness: 0.0,
         polygonOffset: true,
         polygonOffsetFactor: -1,
         polygonOffsetUnits: -1
       });
       scene.add(new THREE.Mesh(creekBankGeo, creekBankMat));
 
-      // Водная гладь лесного ручья
+      // Вода ручья
       const waterGeo = new THREE.BufferGeometry();
       const wVerts = [];
       const wIdx = [];
-      const wSegZ = 100;
+      const wSegZ = 56;
       for (let i = 0; i <= wSegZ; i++) {
         const z = -110 + (i / wSegZ) * 220;
         const cx = getCreekX(z);
@@ -1148,38 +1370,32 @@
       waterGeo.setAttribute('position', new THREE.Float32BufferAttribute(wVerts, 3));
       waterGeo.setIndex(wIdx);
       waterGeo.computeVertexNormals();
-      const waterMat = new THREE.MeshStandardMaterial({
+      const waterMat = new THREE.MeshLambertMaterial({
         color: 0x4b6360,
-        roughness: 0.35,
-        metalness: 0.08,
         transparent: true,
         opacity: 0.78
       });
       scene.add(new THREE.Mesh(waterGeo, waterMat));
 
-      // Россыпи камней по берегам ручья и вдоль тропинки (InstancedMesh)
+      // Россыпи камней (InstancedMesh)
       const rockGeo = new THREE.DodecahedronGeometry(0.45, 0);
-      const rockMat = new THREE.MeshStandardMaterial({
-        map: textures.pebbles,
-        roughness: 0.94,
-        metalness: 0.0
-      });
-      const rockCount = 110;
+      const rockMat = new THREE.MeshLambertMaterial({ map: textures.pebbles });
+      const rockCount = 90;
       const rockInst = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
       const dummy = new THREE.Object3D();
 
       for (let i = 0; i < rockCount; i++) {
         const z = randRange(-95, 95);
-        const nearCreek = i < 75;
+        const nearCreek = i < 60;
         const baseX = nearCreek ? getCreekX(z) : getTrailX(z);
         const side = rand() > 0.5 ? 1 : -1;
         const offset = nearCreek ? randRange(2.1, 5.2) : randRange(1.7, 3.6);
         const x = baseX + side * offset;
         const y = getTerrainHeight(x, z);
 
-        const sx = randRange(0.45, 1.5);
-        const sy = randRange(0.28, 0.72);
-        const sz = randRange(0.45, 1.4);
+        const sx = randRange(0.45, 1.45);
+        const sy = randRange(0.28, 0.7);
+        const sz = randRange(0.45, 1.35);
         dummy.position.set(x, y + sy * 0.12, z);
         dummy.rotation.set(randRange(0, 0.5), randRange(0, Math.PI * 2), randRange(0, 0.5));
         dummy.scale.set(sx, sy, sz);
@@ -1187,11 +1403,12 @@
         rockInst.setMatrixAt(i, dummy.matrix);
       }
       rockInst.instanceMatrix.needsUpdate = true;
+      rockInst.computeBoundingSphere();
       scene.add(rockInst);
     }
 
     // =========================================================================
-    // 7. РАССАДКА ЛЕСА (INSTANCED + ИНТЕРАКТИВНЫЕ СОСНЫ) И ТРАВЫ
+    // 7. РАССАДКА ЛЕСА (С ЗАЩИТОЙ БЮДЖЕТА ТРЕУГОЛЬНИКОВ) И ТРАВЫ
     // =========================================================================
     function isFreeSpot(x, z, placedList, minDist) {
       if (Math.hypot(x, z) < 5.5) return false;
@@ -1206,10 +1423,13 @@
     }
 
     function populateForest(pineDataA, pineDataB) {
+      diag.pineATris = pineDataA.totalTris;
+      diag.pineBTris = pineDataB.totalTris;
+
       const placedTrees = [];
 
-      // 1) 28 ближайших интерактивных сосен (обычные меши с рубкой и падением)
-      const interactiveTarget = 28;
+      // 1) 26 ближайших интерактивных сосен (обычные меши с коллизией и рубкой)
+      const interactiveTarget = 26;
       let attempts = 0;
       while (interactiveTrees.length < interactiveTarget && attempts < 1200) {
         attempts++;
@@ -1217,7 +1437,7 @@
         const radius = randRange(7.2, 34);
         const x = Math.cos(angle) * radius;
         const z = Math.sin(angle) * radius;
-        if (!isFreeSpot(x, z, placedTrees, 4.2)) continue;
+        if (!isFreeSpot(x, z, placedTrees, 4.3)) continue;
 
         const useA = interactiveTrees.length % 2 === 0;
         const data = useA ? pineDataA : pineDataB;
@@ -1231,8 +1451,7 @@
         group.scale.setScalar(scale);
 
         for (const part of data.parts) {
-          const m = new THREE.Mesh(part.geometry, part.material);
-          group.add(m);
+          group.add(new THREE.Mesh(part.geometry, part.material));
         }
         scene.add(group);
 
@@ -1260,24 +1479,30 @@
         });
       }
 
-      // 2) 300 фоновых сосен через InstancedMesh (2 вида) для стабильных 60 FPS
+      // 2) Автоподбор безопасного лимита инстансов, если одна из моделей очень тяжёлая
+      const avgTris = Math.max(100, (pineDataA.totalTris + pineDataB.totalTris) * 0.5);
+      const maxForestBudgetTris = 420000;
+      const safeInstCount = Math.max(90, Math.min(274, Math.floor(maxForestBudgetTris / avgTris)));
+
+      // Если один вид сильно тяжелее другого, делаем его реже, чтобы не уронить GPU
+      const weightA = pineDataA.totalTris > pineDataB.totalTris * 3 ? 0.25 : 0.5;
+
       const instA = [];
       const instB = [];
-      const totalInstTarget = 300;
       attempts = 0;
 
-      while (instA.length + instB.length < totalInstTarget && attempts < 5000) {
+      while (instA.length + instB.length < safeInstCount && attempts < 4500) {
         attempts++;
-        const x = randRange(-112, 112);
-        const z = randRange(-112, 112);
-        if (!isFreeSpot(x, z, placedTrees, 4.6)) continue;
+        const x = randRange(-110, 110);
+        const z = randRange(-110, 110);
+        if (!isFreeSpot(x, z, placedTrees, 4.7)) continue;
 
         const scale = randRange(0.8, 1.3);
         const rotY = randRange(0, Math.PI * 2);
         const y = getTerrainHeight(x, z);
         const item = { x, y, z, scale, rotY };
 
-        if (rand() < 0.5) instA.push(item);
+        if (rand() < weightA) instA.push(item);
         else instB.push(item);
 
         placedTrees.push({ x, z });
@@ -1298,45 +1523,61 @@
             imesh.setMatrixAt(i, dummy.matrix);
           }
           imesh.instanceMatrix.needsUpdate = true;
+          imesh.computeBoundingSphere();
           scene.add(imesh);
         }
       }
 
       createInstancedSpecies(pineDataA, instA);
       createInstancedSpecies(pineDataB, instB);
+
+      diag.treesTotal = interactiveTrees.length + instA.length + instB.length;
     }
 
-    function populateGrass(grassData) {
-      if (!grassData || !grassData.parts.length) return;
+    function populateGrass(variants) {
+      if (!variants || !variants.length) return;
 
-      const grassCount = 520;
-      const transforms = [];
+      diag.grassVariants = variants.length;
+
+      // Считаем среднее число треугольников одной кочки и ограничиваем общий бюджет
+      const avgTris = variants.reduce((acc, v) => acc + v.tris, 0) / variants.length;
+      const maxGrassTris = 95000;
+      const totalGrass = Math.max(180, Math.min(440, Math.floor(maxGrassTris / Math.max(20, avgTris))));
+
+      // Распределяем ОБЩЕЕ число кочек между вариантами (а не по 440 на каждый меш!)
+      const buckets = variants.map(() => []);
+      let placed = 0;
       let attempts = 0;
-      while (transforms.length < grassCount && attempts < 2500) {
+
+      while (placed < totalGrass && attempts < 2400) {
         attempts++;
         const angle = randRange(0, Math.PI * 2);
-        const dist = Math.sqrt(rand()) * 62;
+        const dist = Math.sqrt(rand()) * 52;
         const x = Math.cos(angle) * dist;
         const z = Math.sin(angle) * dist;
 
-        if (Math.abs(x - getTrailX(z)) < 1.85) continue;
+        if (Math.abs(x - getTrailX(z)) < 1.9) continue;
         if (Math.abs(x - getCreekX(z)) < 3.4) continue;
 
         const y = getTerrainHeight(x, z);
-        transforms.push({
+        const variantIdx = placed % variants.length;
+        buckets[variantIdx].push({
           x,
           y: y - 0.02,
           z,
           rotY: randRange(0, Math.PI * 2),
-          scale: randRange(0.75, 1.35)
+          scale: randRange(0.78, 1.3)
         });
+        placed++;
       }
 
       const dummy = new THREE.Object3D();
-      for (const part of grassData.parts) {
-        const imesh = new THREE.InstancedMesh(part.geometry, part.material, transforms.length);
-        for (let i = 0; i < transforms.length; i++) {
-          const t = transforms[i];
+      for (let v = 0; v < variants.length; v++) {
+        const list = buckets[v];
+        if (!list.length) continue;
+        const imesh = new THREE.InstancedMesh(variants[v].geometry, variants[v].material, list.length);
+        for (let i = 0; i < list.length; i++) {
+          const t = list[i];
           dummy.position.set(t.x, t.y, t.z);
           dummy.rotation.set(0, t.rotY, 0);
           dummy.scale.setScalar(t.scale);
@@ -1344,8 +1585,11 @@
           imesh.setMatrixAt(i, dummy.matrix);
         }
         imesh.instanceMatrix.needsUpdate = true;
+        imesh.computeBoundingSphere();
         scene.add(imesh);
       }
+
+      diag.grassTotal = placed;
     }
 
     // =========================================================================
@@ -1355,7 +1599,7 @@
       if (!axeScene) {
         const handle = new THREE.Mesh(
           new THREE.CylinderGeometry(0.018, 0.022, 0.62, 8),
-          new THREE.MeshStandardMaterial({ color: 0x6b4d34, roughness: 0.88 })
+          new THREE.MeshLambertMaterial({ color: 0x6b4d34 })
         );
         handle.position.y = 0.31;
         const head = new THREE.Mesh(
@@ -1412,6 +1656,10 @@
       aligned.traverse((child) => {
         if (child.isMesh) {
           child.frustumCulled = false;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          for (const m of mats) {
+            if (m && m.map) m.map.anisotropy = 1;
+          }
         }
       });
 
@@ -1419,13 +1667,13 @@
     }
 
     // =========================================================================
-    // 9. РУБКА ДЕРЕВЬЕВ, ЩЕПКИ, БРЁВНА И ПОСТРОЙКА УКРЫТИЯ
+    // 9. РУБКА ДЕРЕВЬЕВ, ЩЕПКИ, БРЁВНА И УКРЫТИЕ
     // =========================================================================
     const chipGeo = new THREE.BoxGeometry(0.07, 0.025, 0.035);
-    const chipMat = new THREE.MeshStandardMaterial({ color: 0xc29e6d, roughness: 0.92 });
+    const chipMat = new THREE.MeshLambertMaterial({ color: 0xc29e6d });
 
     function spawnWoodChips(origin, normalDir) {
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < 8; i++) {
         const mesh = new THREE.Mesh(chipGeo, chipMat);
         mesh.position.copy(origin);
         mesh.rotation.set(randRange(0, 6), randRange(0, 6), randRange(0, 6));
@@ -1436,21 +1684,18 @@
           randRange(1.4, 3.3),
           normalDir.z * randRange(1.0, 2.8) + randRange(-1.4, 1.4)
         );
-        woodChips.push({ mesh, vel, life: randRange(0.55, 0.95) });
+        woodChips.push({ mesh, vel, life: randRange(0.5, 0.9) });
       }
     }
 
     function spawnStumpAndLogs(tree) {
-      const stumpGeo = new THREE.CylinderGeometry(0.24 * tree.scale, 0.30 * tree.scale, 0.45, 9);
-      const stump = new THREE.Mesh(stumpGeo, [barkMaterial, woodEndMaterial, barkMaterial]);
+      const stump = new THREE.Mesh(sharedStumpGeo, [barkMaterial, woodEndMaterial, barkMaterial]);
+      stump.scale.set(tree.scale, 1, tree.scale);
       stump.position.set(tree.x, tree.y + 0.2, tree.z);
       scene.add(stump);
 
-      const logGeo = new THREE.CylinderGeometry(0.14, 0.15, 1.15, 9);
-      logGeo.rotateZ(Math.PI / 2);
-
       for (let i = 0; i < 3; i++) {
-        const logMesh = new THREE.Mesh(logGeo, [barkMaterial, woodEndMaterial, woodEndMaterial]);
+        const logMesh = new THREE.Mesh(sharedLogGeo, [barkMaterial, woodEndMaterial, woodEndMaterial]);
         const spreadAngle = randRange(0, Math.PI * 2);
         const dist = randRange(0.7, 1.8);
         const lx = tree.x + Math.cos(spreadAngle) * dist;
@@ -1589,7 +1834,7 @@
     }
 
     // =========================================================================
-    // 10. УПРАВЛЕНИЕ: ВИРТУАЛЬНЫЙ ДЖОЙСТИК, СВАЙП КАМЕРЫ, КНОПКИ + КЛАВИАТУРА
+    // 10. УПРАВЛЕНИЕ: ДЖОЙСТИК, СВАЙП КАМЕРЫ, КНОПКИ + КЛАВИАТУРА
     // =========================================================================
     const input = {
       moveX: 0,
@@ -1763,7 +2008,7 @@
     canvas.addEventListener('dblclick', () => triggerAxeSwing());
 
     // =========================================================================
-    // 11. ИНТЕРФЕЙС HUD
+    // 11. HUD И СЧЁТЧИК FPS
     // =========================================================================
     const barHp = document.getElementById('bar-hp');
     const barStamina = document.getElementById('bar-stamina');
@@ -1773,6 +2018,7 @@
     const targetInfoEl = document.getElementById('target-info');
     const treeHpFill = document.getElementById('tree-hp-fill');
     const toastEl = document.getElementById('toast');
+    const fpsBadge = document.getElementById('fps-badge');
     let toastTimer = null;
 
     function showToast(text) {
@@ -1782,12 +2028,33 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
     }
 
+    let lastHudHp = -1;
+    let lastHudStam = -1;
+    let lastHudHung = -1;
+    let lastHudLogs = -1;
+
     function updateHUD() {
-      barHp.style.width = `${Math.max(0, Math.min(100, worldState.hp))}%`;
-      barStamina.style.width = `${Math.max(0, Math.min(100, worldState.stamina))}%`;
-      barHunger.style.width = `${Math.max(0, Math.min(100, worldState.hunger))}%`;
-      logsCountEl.textContent = String(worldState.logs);
-      btnShelter.classList.toggle('available', worldState.logs >= 6);
+      const hp = Math.round(Math.max(0, Math.min(100, worldState.hp)));
+      const st = Math.round(Math.max(0, Math.min(100, worldState.stamina)));
+      const hu = Math.round(Math.max(0, Math.min(100, worldState.hunger)));
+
+      if (hp !== lastHudHp) {
+        barHp.style.width = `${hp}%`;
+        lastHudHp = hp;
+      }
+      if (st !== lastHudStam) {
+        barStamina.style.width = `${st}%`;
+        lastHudStam = st;
+      }
+      if (hu !== lastHudHung) {
+        barHunger.style.width = `${hu}%`;
+        lastHudHung = hu;
+      }
+      if (worldState.logs !== lastHudLogs) {
+        logsCountEl.textContent = String(worldState.logs);
+        btnShelter.classList.toggle('available', worldState.logs >= 6);
+        lastHudLogs = worldState.logs;
+      }
     }
 
     // =========================================================================
@@ -1795,6 +2062,8 @@
     // =========================================================================
     const clock = new THREE.Clock();
     const tempQuat = new THREE.Quaternion();
+    let fpsFrames = 0;
+    let fpsAccum = 0;
 
     function resolveCollisions(pos) {
       for (let i = 0; i < colliders.length; i++) {
@@ -1817,7 +2086,18 @@
 
     function animate() {
       requestAnimationFrame(animate);
+      if (diag.contextLost) return;
+
       const dt = Math.min(clock.getDelta(), 0.05);
+
+      fpsFrames++;
+      fpsAccum += dt;
+      if (fpsAccum >= 0.5) {
+        const fps = Math.round(fpsFrames / fpsAccum);
+        fpsBadge.textContent = `${fps} FPS`;
+        fpsFrames = 0;
+        fpsAccum = 0;
+      }
 
       if (worldState.started) {
         let mx = input.moveX;
@@ -2042,115 +2322,67 @@
     }
 
     // =========================================================================
-    // 13. ИНИЦИАЛИЗАЦИЯ ВСЕХ АССЕТОВ
+    // 13. ПОЭТАПНАЯ ИНИЦИАЛИЗАЦИЯ (БЕЗ ПИКА ПАМЯТИ НА МОБИЛЬНОМ)
     // =========================================================================
     async function initWorld() {
-      const [
-        grassGround,
-        rockyTrail,
-        pebbles,
-        barkWillow,
-        weatheredPlank,
-        smallPineRaw,
-        lowPolyPineRaw,
-        grassRaw,
-        axeRaw
-      ] = await Promise.all([
-        loadTextureSafe('./textures/grass_ground_diff_1k.jpg', 45, 45, 0x4b5c3d),
-        loadTextureSafe('./textures/rocky_trail_02_diff_1k.jpg', 1, 1, 0x6b6456),
-        loadTextureSafe('./textures/ganges_river_pebbles_diff_1k.jpg', 2, 2, 0x6f706c),
-        loadTextureSafe('./textures/bark_willow_02_diff_1k.jpg', 1, 1, 0x574434),
-        loadTextureSafe('./textures/weathered_plank_siding_diff_1k.jpg', 2, 2, 0x6f5e4c),
-        loadGLTFModelSafe('./models/small_pine.glb', 'small_pine.glb'),
-        loadGLTFModelSafe(encodeURI('./models/pine_tree_low-poly (1).glb'), 'pine_tree_low-poly (1).glb'),
-        loadGLTFModelSafe('./models/grass_medium_01_1k.gltf', 'grass_medium_01_1k.gltf'),
-        loadGLTFModelSafe('./models/wooden_axe_1k.gltf', 'wooden_axe_1k.gltf')
-      ]);
+      // Шаг 1: Текстуры по очереди, чтобы не переполнить RAM декодированием сразу всех картинок
+      const grassGround = await loadTextureSafe('./textures/grass_ground_diff_1k.jpg', 45, 45, 0x4b5c3d);
+      const rockyTrail = await loadTextureSafe('./textures/rocky_trail_02_diff_1k.jpg', 1, 1, 0x6b6456);
+      const pebbles = await loadTextureSafe('./textures/ganges_river_pebbles_diff_1k.jpg', 2, 2, 0x6f706c);
+      const barkWillow = await loadTextureSafe('./textures/bark_willow_02_diff_1k.jpg', 1, 1, 0x574434);
+      const weatheredPlank = await loadTextureSafe('./textures/weathered_plank_siding_diff_1k.jpg', 2, 2, 0x6f5e4c);
 
-      barkMaterial = new THREE.MeshStandardMaterial({
-        map: barkWillow,
-        roughness: 0.94,
-        metalness: 0.0
-      });
-      woodEndMaterial = new THREE.MeshStandardMaterial({
-        color: 0xc9ab7f,
-        roughness: 0.92,
-        metalness: 0.0
-      });
-      plankMaterial = new THREE.MeshStandardMaterial({
-        map: weatheredPlank,
-        roughness: 0.93,
-        metalness: 0.0
-      });
+      barkMaterial = new THREE.MeshLambertMaterial({ map: barkWillow });
+      woodEndMaterial = new THREE.MeshLambertMaterial({ color: 0xc9ab7f });
+      plankMaterial = new THREE.MeshLambertMaterial({ map: weatheredPlank });
 
       buildTerrainAndPaths({ grassGround, rockyTrail, pebbles });
+      await nextFrame();
 
-      function configurePineMaterial(mat, isSmallPine) {
-        const name = mat.name || '';
-        const lower = name.toLowerCase();
-        const isFoliage =
-          name === 'material' ||
-          name === 'Pine_s_1_Material' ||
-          lower.includes('pine') ||
-          lower.includes('leaf') ||
-          lower.includes('needle') ||
-          lower.includes('branch') ||
-          lower.includes('foliage') ||
-          mat.transparent ||
-          Boolean(mat.alphaMap) ||
-          (isSmallPine && name === '');
-
-        if (isFoliage) {
-          mat.alphaTest = 0.5;
-          mat.transparent = false;
-          mat.side = THREE.DoubleSide;
-          mat.depthWrite = true;
-        }
-        if (typeof mat.roughness === 'number') {
-          mat.roughness = Math.max(mat.roughness, 0.84);
-        }
-        if (typeof mat.metalness === 'number') {
-          mat.metalness = 0.0;
-        }
-        mat.needsUpdate = true;
-      }
-
+      // Шаг 2: 3D-модели по одной с промежуточной паузой для GC
+      const smallPineRaw = await loadGLTFModelSafe('./models/small_pine.glb', 'small_pine.glb');
       const pineDataA = smallPineRaw
-        ? extractNormalizedParts(smallPineRaw, 8.2, (m) => configurePineMaterial(m, true))
+        ? extractNormalizedPine(smallPineRaw, 8.2, true)
         : createFallbackPineParts(8.2);
+      await nextFrame();
 
+      const lowPolyPineRaw = await loadGLTFModelSafe(encodeURI('./models/pine_tree_low-poly (1).glb'), 'pine_tree_low-poly (1).glb');
       const pineDataB = lowPolyPineRaw
-        ? extractNormalizedParts(lowPolyPineRaw, 9.8, (m) => configurePineMaterial(m, false))
+        ? extractNormalizedPine(lowPolyPineRaw, 9.8, false)
         : createFallbackPineParts(9.8);
+      await nextFrame();
 
       populateForest(pineDataA, pineDataB);
+      markStepDone(`Лес высажен (${diag.treesTotal} сосен)`);
+      await nextFrame();
 
+      const grassRaw = await loadGLTFModelSafe('./models/grass_medium_01_1k.gltf', 'grass_medium_01_1k.gltf');
       if (grassRaw) {
-        const grassBox = new THREE.Box3().setFromObject(grassRaw);
-        const grassSize = new THREE.Vector3();
-        grassBox.getSize(grassSize);
-        const grassHeight = Math.max(0.35, Math.min(0.65, grassSize.y || 0.45));
-
-        const grassData = extractNormalizedParts(grassRaw, grassHeight, (mat) => {
-          mat.alphaTest = 0.45;
-          mat.transparent = false;
-          mat.side = THREE.DoubleSide;
-          mat.depthWrite = true;
-          if (typeof mat.roughness === 'number') mat.roughness = Math.max(mat.roughness, 0.88);
-          if (typeof mat.metalness === 'number') mat.metalness = 0.0;
-          mat.needsUpdate = true;
-        });
-        populateGrass(grassData);
+        const grassVariants = extractGrassVariants(grassRaw);
+        populateGrass(grassVariants);
       }
+      await nextFrame();
 
+      const axeRaw = await loadGLTFModelSafe('./models/wooden_axe_1k.gltf', 'wooden_axe_1k.gltf');
       setupAxeModel(axeRaw);
+      await nextFrame();
 
+      // Прогреваем шейдеры один раз перед стартом
+      camera.position.set(0, getTerrainHeight(0, 0) + 2.2, 2.5);
+      camera.lookAt(0, getTerrainHeight(0, -14) + 3.5, -18);
+      renderer.render(scene, camera);
+
+      markStepDone(`Готово · Сосен: ${diag.treesTotal}, травы: ${diag.grassTotal}`);
       loadFill.style.width = '100%';
-      loadStatus.textContent = 'Лес готов';
       btnStart.style.display = 'block';
+      worldState.ready = true;
+
+      clock.start();
+      animate();
     }
 
     btnStart.addEventListener('click', () => {
+      if (!worldState.ready) return;
       sound.init();
       worldState.started = true;
       player.pos.set(0, getTerrainHeight(0, 0), 0);
@@ -2166,11 +2398,10 @@
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    animate();
     initWorld();
   </script>
 </body>
