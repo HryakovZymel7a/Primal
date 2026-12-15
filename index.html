@@ -20,7 +20,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0d120e;
+      background: #1a241b;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #eef2ea;
       touch-action: none;
@@ -34,13 +34,12 @@
       display: block;
     }
 
-    /* Принудительная горизонтальная ориентация */
     #rotate-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #1b261d 0%, #0a0e0b 100%);
+      background: #111812;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -55,25 +54,12 @@
     }
 
     .phone-icon {
-      width: 54px;
-      height: 92px;
+      width: 50px;
+      height: 86px;
       border: 3px solid #9ab88d;
       border-radius: 12px;
-      margin-bottom: 18px;
-      position: relative;
+      margin-bottom: 16px;
       animation: rotateHint 1.8s ease-in-out infinite;
-    }
-
-    .phone-icon::after {
-      content: '';
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #9ab88d;
     }
 
     @keyframes rotateHint {
@@ -82,63 +68,55 @@
       100% { transform: rotate(0deg); }
     }
 
-    /* Стартовый экран */
     #start-screen {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: linear-gradient(180deg, rgba(11, 16, 12, 0.72) 0%, rgba(11, 16, 12, 0.92) 100%);
+      background: rgba(14, 20, 15, 0.84);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
       text-align: center;
-      backdrop-filter: blur(4px);
     }
 
     #start-screen h1 {
-      font-size: clamp(28px, 5vw, 44px);
+      font-size: clamp(28px, 5vw, 42px);
       letter-spacing: 6px;
-      text-transform: uppercase;
       color: #e4ecd9;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
       margin-bottom: 8px;
     }
 
     #start-screen p {
-      max-width: 520px;
-      font-size: 14px;
+      max-width: 500px;
+      font-size: 13px;
       line-height: 1.45;
-      color: #b7c4ae;
-      margin-bottom: 20px;
+      color: #c2cfba;
+      margin-bottom: 18px;
     }
 
     #start-btn {
-      padding: 13px 34px;
+      padding: 12px 32px;
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 1px;
       color: #101711;
-      background: linear-gradient(135deg, #a7c98f 0%, #7da366 100%);
+      background: #9ec286;
       border: none;
       border-radius: 10px;
-      box-shadow: 0 6px 24px rgba(125, 163, 102, 0.35);
       cursor: pointer;
     }
 
     #start-btn:disabled {
       opacity: 0.55;
-      cursor: default;
     }
 
     #load-status {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
-      color: #8ea184;
+      color: #9bb090;
     }
 
-    /* HUD */
     #hud {
       display: none;
       position: fixed;
@@ -147,41 +125,37 @@
       z-index: 100;
     }
 
-    /* Верхняя панель показателей */
     .top-bar {
       position: absolute;
-      top: max(10px, env(safe-area-inset-top));
-      left: max(14px, env(safe-area-inset-left));
-      right: max(14px, env(safe-area-inset-right));
+      top: max(8px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 8px;
     }
 
     .stats-box {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      background: rgba(14, 19, 15, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 7px 10px;
-      border-radius: 10px;
-      backdrop-filter: blur(4px);
+      background: rgba(14, 19, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 10px;
+      border-radius: 9px;
     }
 
     .stat {
       display: flex;
       flex-direction: column;
-      width: 74px;
+      width: 68px;
       gap: 3px;
     }
 
     .stat-label {
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.4px;
-      color: #cfd8c8;
+      color: #dce4d6;
       display: flex;
       justify-content: space-between;
     }
@@ -189,15 +163,14 @@
     .stat-track {
       width: 100%;
       height: 5px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
       overflow: hidden;
     }
 
     .stat-fill {
       height: 100%;
       width: 100%;
-      transition: width 0.2s ease;
     }
 
     #bar-hp { background: #d9534f; }
@@ -208,22 +181,21 @@
     .top-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       pointer-events: auto;
     }
 
     .pill-btn {
-      background: rgba(14, 19, 15, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 19, 15, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e4ecd9;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 9px;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    /* Прицел и контекстная подсказка */
     #crosshair {
       position: absolute;
       top: 50%;
@@ -232,19 +204,19 @@
       height: 6px;
       margin: -3px 0 0 -3px;
       border-radius: 50%;
-      background: rgba(240, 246, 234, 0.78);
-      box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+      background: #ffffff;
+      box-shadow: 0 0 3px #000;
     }
 
     #target-info {
       position: absolute;
-      top: calc(50% + 16px);
+      top: calc(50% + 14px);
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(12, 17, 13, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 8px;
+      background: rgba(12, 17, 13, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 7px;
       font-size: 12px;
       color: #eef5e6;
       white-space: nowrap;
@@ -253,41 +225,40 @@
 
     #toast {
       position: absolute;
-      top: 58px;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 26, 19, 0.85);
-      border: 1px solid rgba(167, 201, 143, 0.35);
-      padding: 6px 14px;
-      border-radius: 8px;
+      background: rgba(18, 26, 19, 0.9);
+      border: 1px solid rgba(167, 201, 143, 0.4);
+      padding: 5px 12px;
+      border-radius: 7px;
       font-size: 12px;
       color: #d7e8c9;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
 
-    /* Слот-бар снизу */
     .hotbar {
       position: absolute;
-      bottom: max(10px, env(safe-area-inset-bottom));
+      bottom: max(8px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 7px;
+      gap: 6px;
       pointer-events: auto;
     }
 
     .slot {
-      width: 58px;
-      height: 52px;
-      background: rgba(14, 19, 15, 0.68);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
+      width: 54px;
+      height: 48px;
+      background: rgba(14, 19, 15, 0.76);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       color: #cfd8c8;
       position: relative;
       cursor: pointer;
@@ -295,34 +266,33 @@
 
     .slot.active {
       border-color: #a7c98f;
-      background: rgba(34, 48, 36, 0.85);
+      background: rgba(36, 52, 38, 0.92);
       color: #fff;
     }
 
     .slot-icon {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.1;
     }
 
     .slot-count {
       position: absolute;
-      top: 3px;
-      right: 6px;
+      top: 2px;
+      right: 5px;
       font-size: 10px;
       font-weight: 700;
       color: #a7c98f;
     }
 
-    /* Виртуальный джойстик */
     #joystick-zone {
       position: absolute;
-      left: max(18px, env(safe-area-inset-left));
-      bottom: max(18px, env(safe-area-inset-bottom));
-      width: 126px;
-      height: 126px;
+      left: max(16px, env(safe-area-inset-left));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
       pointer-events: auto;
     }
 
@@ -330,94 +300,89 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 48px;
-      height: 48px;
-      margin: -24px 0 0 -24px;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
       border-radius: 50%;
-      background: rgba(196, 219, 182, 0.42);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(196, 219, 182, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
     }
 
-    /* Правые кнопки действий */
     .action-cluster {
       position: absolute;
-      right: max(18px, env(safe-area-inset-right));
-      bottom: max(18px, env(safe-area-inset-bottom));
-      width: 174px;
-      height: 152px;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 168px;
+      height: 146px;
       pointer-events: none;
     }
 
     .act-btn {
       position: absolute;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      background: rgba(16, 22, 17, 0.68);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      background: rgba(16, 22, 17, 0.76);
       color: #eef5e6;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       pointer-events: auto;
-      backdrop-filter: blur(3px);
     }
 
     .act-btn:active {
       transform: scale(0.93);
-      background: rgba(125, 163, 102, 0.45);
     }
 
     #btn-attack {
       right: 0;
       bottom: 0;
-      width: 74px;
-      height: 74px;
+      width: 70px;
+      height: 70px;
       font-size: 13px;
-      background: rgba(138, 66, 44, 0.72);
-      border-color: rgba(235, 148, 118, 0.45);
+      background: rgba(145, 68, 45, 0.85);
     }
 
     #btn-interact {
-      right: 84px;
-      bottom: 8px;
-      width: 56px;
-      height: 56px;
+      right: 80px;
+      bottom: 6px;
+      width: 54px;
+      height: 54px;
       font-size: 11px;
-      background: rgba(58, 92, 62, 0.78);
+      background: rgba(58, 96, 63, 0.85);
     }
 
     #btn-jump {
       right: 6px;
-      bottom: 84px;
-      width: 50px;
-      height: 50px;
-      font-size: 11px;
-    }
-
-    #btn-crouch {
-      right: 66px;
-      bottom: 74px;
+      bottom: 80px;
       width: 48px;
       height: 48px;
       font-size: 10px;
     }
 
-    #btn-crouch.active {
-      background: rgba(167, 201, 143, 0.38);
-      border-color: #a7c98f;
-    }
-
-    #btn-sprint {
-      right: 122px;
-      bottom: 66px;
+    #btn-crouch {
+      right: 62px;
+      bottom: 70px;
       width: 46px;
       height: 46px;
       font-size: 10px;
     }
 
+    #btn-crouch.active {
+      background: rgba(167, 201, 143, 0.45);
+      border-color: #a7c98f;
+    }
+
+    #btn-sprint {
+      right: 116px;
+      bottom: 62px;
+      width: 44px;
+      height: 44px;
+      font-size: 10px;
+    }
+
     #btn-sprint.active {
-      background: rgba(217, 155, 67, 0.42);
+      background: rgba(217, 155, 67, 0.48);
       border-color: #e3b261;
     }
   </style>
@@ -433,24 +398,21 @@
 </head>
 <body>
 
-  <!-- Экран принудительного поворота -->
   <div id="rotate-overlay">
     <div class="phone-icon"></div>
     <h2 style="font-size:18px; margin-bottom:6px;">Поверните телефон горизонтально</h2>
     <p style="font-size:13px; color:#9db094;">Игра работает только в альбомном режиме</p>
   </div>
 
-  <!-- Стартовый экран -->
   <div id="start-screen">
     <h1>PRIMAL</h1>
-    <p>Шум и грязь города остались позади. В рюкзаке только купленный топор, охотничий нож и тишина глухого хвойного леса. Руби сосны, поддерживай костёр, пей из ручья и добывай пищу.</p>
-    <button id="start-btn" disabled>Загрузка леса...</button>
-    <div id="load-status">Подготовка моделей и текстур...</div>
+    <p>Ты ушёл из шумного города в глухой лес с топором и ножом. Руби сосны, поддерживай костёр, пей из ручья и добывай пищу.</p>
+    <button id="start-btn" disabled>Загрузка...</button>
+    <div id="load-status">Подготовка сцены...</div>
   </div>
 
   <canvas id="game-canvas"></canvas>
 
-  <!-- Игровой интерфейс -->
   <div id="hud">
     <div class="top-bar">
       <div class="stats-box">
@@ -473,7 +435,8 @@
       </div>
 
       <div class="top-right">
-        <div class="pill-btn" id="time-display">07:30 • Утро</div>
+        <div class="pill-btn" id="fps-display">60 FPS</div>
+        <div class="pill-btn" id="time-display">07:30 • День</div>
         <button class="pill-btn" id="btn-audio">Звук: ВКЛ</button>
         <button class="pill-btn" id="btn-fs">⛶</button>
       </div>
@@ -483,7 +446,6 @@
     <div id="target-info"></div>
     <div id="toast"></div>
 
-    <!-- Слот-бар -->
     <div class="hotbar">
       <div class="slot active" data-slot="0">
         <span class="slot-icon">🪓</span>
@@ -505,12 +467,10 @@
       </div>
     </div>
 
-    <!-- Джойстик -->
     <div id="joystick-zone">
       <div id="joystick-knob"></div>
     </div>
 
-    <!-- Кнопки действий -->
     <div class="action-cluster">
       <button class="act-btn" id="btn-sprint">БЕГ</button>
       <button class="act-btn" id="btn-crouch">ТИХО</button>
@@ -526,20 +486,20 @@
     import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
     // =========================================================
-    // 1. КОНФИГУРАЦИЯ И СОСТОЯНИЕ ИГРЫ
+    // 1. НАСТРОЙКИ ОПТИМИЗАЦИИ ПОД СЛАБЫЕ ТЕЛЕФОНЫ (60 FPS)
     // =========================================================
     const CONFIG = {
-      WORLD_SIZE: 280,
-      ACTIVE_TREE_RADIUS: 25,     // Живые интерактивные сосны (20-30м)
-      DEACTIVATE_TREE_RADIUS: 30, // Возврат в InstancedMesh
-      BIG_PINE_COUNT: 520,
-      SMALL_PINE_COUNT: 260,
-      GRASS_PATCH_COUNT: 1400,
-      PLAYER_HEIGHT: 1.72,
+      WORLD_SIZE: 210,
+      ACTIVE_TREE_RADIUS: 22,      // Живые интерактивные сосны (20-25м)
+      DEACTIVATE_TREE_RADIUS: 27,  // Возврат в InstancedMesh
+      BIG_PINE_COUNT: 210,
+      SMALL_PINE_COUNT: 110,
+      GRASS_PATCH_COUNT: 340,
+      PLAYER_HEIGHT: 1.7,
       CROUCH_HEIGHT: 1.05,
-      WALK_SPEED: 4.6,
-      SPRINT_SPEED: 7.4,
-      CROUCH_SPEED: 2.3,
+      WALK_SPEED: 4.8,
+      SPRINT_SPEED: 7.6,
+      CROUCH_SPEED: 2.4,
       GRAVITY: 20.0,
       JUMP_VELOCITY: 7.2
     };
@@ -547,7 +507,7 @@
     const state = {
       started: false,
       audioEnabled: true,
-      slot: 0, // 0: Топор, 1: Нож, 2: Дрова, 3: Мясо
+      slot: 0,
       hp: 100,
       food: 85,
       water: 85,
@@ -555,13 +515,13 @@
       logs: 2,
       rawMeat: 0,
       cookedMeat: 1,
-      timeOfDay: 0.31, // 0..1 (0.31 ~ 07:30 утра)
+      timeOfDay: 0.33,
       crouching: false,
       sprinting: false,
       grounded: true,
       velY: 0,
-      yaw: 0.4,
-      pitch: -0.06,
+      yaw: 0.35,
+      pitch: -0.05,
       swingTimer: 0,
       swingHitDone: false,
       walkBob: 0,
@@ -569,52 +529,40 @@
     };
 
     // =========================================================
-    // 2. РЕНДЕРЕР, СЦЕНА И КАМЕРА (ОПТИМИЗАЦИЯ ПОД МОБИЛЬНЫЙ GPU)
+    // 2. УЛЬТРА-БЫСТРЫЙ РЕНДЕРЕР БЕЗ ТЯЖЁЛЫХ ПОСТ-ЭФФЕКТОВ И ТЕНЕЙ
     // =========================================================
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: false,
       powerPreference: 'high-performance',
-      stencil: false
+      stencil: false,
+      depth: true
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    // PixelRatio = 1 критически важен для 60 FPS на мобильных GPU
+    renderer.setPixelRatio(1);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.enabled = false;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x9bb2a6);
-    scene.fog = new THREE.FogExp2(0x9bb2a6, 0.0155);
+    scene.background = new THREE.Color(0x9ec0d1);
+    scene.fog = new THREE.Fog(0x9ec0d1, 24, 112);
 
-    const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.12, 165);
+    const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.15, 115);
     camera.rotation.order = 'YXZ';
     scene.add(camera);
 
-    // Освещение
-    const hemiLight = new THREE.HemisphereLight(0xdce8dc, 0x3b4734, 0.85);
+    // Яркое, лёгкое освещение (минимум расчётов на пиксель)
+    const hemiLight = new THREE.HemisphereLight(0xeef7ff, 0x4b5c3e, 1.35);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff0d4, 1.85);
-    sunLight.position.set(35, 55, 25);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(1024, 1024);
-    sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 110;
-    const d = 24;
-    sunLight.shadow.camera.left = -d;
-    sunLight.shadow.camera.right = d;
-    sunLight.shadow.camera.top = d;
-    sunLight.shadow.camera.bottom = -d;
-    sunLight.shadow.bias = -0.0008;
+    const sunLight = new THREE.DirectionalLight(0xfff4dc, 1.45);
+    sunLight.position.set(30, 50, 20);
     scene.add(sunLight);
-    scene.add(sunLight.target);
 
     // =========================================================
-    // 3. ПРОЦЕДУРНЫЙ ЗВУК (WEB AUDIO API)
+    // 3. ЛЁГКИЙ ПРОЦЕДУРНЫЙ ЗВУК
     // =========================================================
     class SoundEngine {
       constructor() {
@@ -627,12 +575,8 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
-        this.startAmbience();
-      }
 
-      startAmbience() {
-        if (!this.ctx) return;
-        const bufferSize = this.ctx.sampleRate * 3;
+        const bufferSize = this.ctx.sampleRate * 2;
         const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = buffer.getChannelData(0);
         let last = 0;
@@ -640,7 +584,7 @@
           const white = Math.random() * 2 - 1;
           data[i] = (last + 0.02 * white) / 1.02;
           last = data[i];
-          data[i] *= 2.5;
+          data[i] *= 2.0;
         }
         const noise = this.ctx.createBufferSource();
         noise.buffer = buffer;
@@ -648,11 +592,10 @@
 
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.value = 340;
-        filter.Q.value = 0.7;
+        filter.frequency.value = 320;
 
         this.windGain = this.ctx.createGain();
-        this.windGain.gain.value = 0.045;
+        this.windGain.gain.value = 0.035;
 
         noise.connect(filter);
         filter.connect(this.windGain);
@@ -661,121 +604,79 @@
       }
 
       setMuted(muted) {
-        if (!this.windGain || !this.ctx) return;
-        this.windGain.gain.setTargetAtTime(muted ? 0 : 0.045, this.ctx.currentTime, 0.1);
+        if (this.windGain && this.ctx) {
+          this.windGain.gain.setTargetAtTime(muted ? 0 : 0.035, this.ctx.currentTime, 0.1);
+        }
       }
 
-      playChop() {
+      tone(type, f1, f2, dur, vol) {
         if (!state.audioEnabled || !this.ctx) return;
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-        gain.gain.setValueAtTime(0.35, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now);
+        osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.16);
+        osc.stop(now + dur + 0.01);
       }
 
-      playTreeFall() {
-        if (!state.audioEnabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(95, now);
-        osc.frequency.linearRampToValueAtTime(34, now + 1.1);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 1.22);
-      }
-
-      playStep(inWater = false) {
-        if (!state.audioEnabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(inWater ? 320 : 88, now);
-        osc.frequency.exponentialRampToValueAtTime(inWater ? 140 : 38, now + 0.07);
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.085);
-      }
-
-      playPickup() {
-        if (!state.audioEnabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.11);
-      }
+      playChop() { this.tone('triangle', 150, 42, 0.14, 0.3); }
+      playTreeFall() { this.tone('sawtooth', 95, 32, 0.9, 0.16); }
+      playStep(water) { this.tone('sine', water ? 300 : 85, water ? 140 : 38, 0.06, 0.05); }
+      playPickup() { this.tone('sine', 420, 650, 0.09, 0.12); }
     }
     const sound = new SoundEngine();
 
     // =========================================================
-    // 4. РЕЛЬЕФ, РУЧЕЙ И ТРОПА (ДЕТЕРМИНИРОВАННЫЙ HEIGHTMAP)
+    // 4. РЕЛЬЕФ, РУЧЕЙ И ТРОПА
     // =========================================================
     function getStreamX(z) {
-      return Math.sin(z * 0.032) * 18 - 22;
+      return Math.sin(z * 0.032) * 16 - 20;
     }
 
     function getTrailX(z) {
-      return Math.cos(z * 0.024) * 14 + 11;
+      return Math.cos(z * 0.024) * 12 + 10;
     }
 
     function getTerrainHeight(x, z) {
       const distCamp = Math.hypot(x, z);
-      const campFlatten = THREE.MathUtils.smoothstep(distCamp, 5, 18);
+      const campFlatten = THREE.MathUtils.smoothstep(distCamp, 5, 16);
 
       let h = (
-        Math.sin(x * 0.035) * Math.cos(z * 0.035) * 2.6 +
-        Math.sin(x * 0.08 + z * 0.06) * 0.85 +
-        Math.cos(x * 0.015 - z * 0.02) * 3.2
+        Math.sin(x * 0.035) * Math.cos(z * 0.035) * 2.2 +
+        Math.sin(x * 0.08 + z * 0.06) * 0.7 +
+        Math.cos(x * 0.015 - z * 0.02) * 2.6
       ) * campFlatten;
 
       const distStream = Math.abs(x - getStreamX(z));
-      if (distStream < 7.5) {
-        const t = 1 - distStream / 7.5;
-        h -= t * t * 1.35;
+      if (distStream < 7.0) {
+        const t = 1 - distStream / 7.0;
+        h -= t * t * 1.3;
       }
       return h;
     }
 
     // =========================================================
-    // 5. ЗАГРУЗКА ТЕКСТУР И МОДЕЛЕЙ С ФОЛЛБЭКАМИ
+    // 5. ТЕКСТУРЫ ИЗ РЕПОЗИТОРИЯ (С КОРРЕКТНОЙ ОЧИСТКОЙ И ФОЛЛБЭКАМИ)
     // =========================================================
     const texLoader = new THREE.TextureLoader();
     const gltfLoader = new GLTFLoader();
 
     function makeFallbackTexture(hexA, hexB) {
       const c = document.createElement('canvas');
-      c.width = 64;
-      c.height = 64;
+      c.width = 32;
+      c.height = 32;
       const g = c.getContext('2d');
       g.fillStyle = hexA;
-      g.fillRect(0, 0, 64, 64);
+      g.fillRect(0, 0, 32, 32);
       g.fillStyle = hexB;
-      for (let i = 0; i < 90; i++) {
-        g.fillRect(Math.random() * 62, Math.random() * 62, 3, 3);
+      for (let i = 0; i < 40; i++) {
+        g.fillRect(Math.random() * 30, Math.random() * 30, 2, 2);
       }
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -783,9 +684,10 @@
       return tex;
     }
 
-    function loadColorTexture(urls, fallbackColors = ['#3d5233', '#2f4027']) {
+    function loadColorTexture(urls, fallbackColors, repeat = 1) {
       const list = Array.isArray(urls) ? urls : [urls];
       const tex = makeFallbackTexture(fallbackColors[0], fallbackColors[1]);
+      tex.repeat.set(repeat, repeat);
 
       const tryLoad = (idx) => {
         if (idx >= list.length) return;
@@ -794,7 +696,8 @@
           (loaded) => {
             loaded.colorSpace = THREE.SRGBColorSpace;
             loaded.wrapS = loaded.wrapT = THREE.RepeatWrapping;
-            loaded.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+            loaded.generateMipmaps = true;
+            loaded.minFilter = THREE.LinearMipmapLinearFilter;
             tex.image = loaded.image;
             tex.needsUpdate = true;
           },
@@ -807,195 +710,150 @@
     }
 
     const textures = {
-      grass: loadColorTexture('./textures/grass_ground_diff_1k.jpg', ['#3f5732', '#314526']),
-      trail: loadColorTexture('./textures/rocky_trail_02_diff_1k.jpg', ['#6b5e4c', '#54493b']),
-      pebbles: loadColorTexture('./textures/ganges_river_pebbles_diff_1k.jpg', ['#7a7872', '#5c5a55']),
-      leaves: loadColorTexture(
-        ['./textures/forest_leaves_02_diffuse_1k.jpg', './textures/forest_leaves_02_diff_1k.jpg'],
-        ['#4f3d28', '#3c2e1d']
-      ),
-      bark: loadColorTexture('./textures/bark_willow_02_diff_1k.jpg', ['#4a3b2c', '#362a1f']),
-      plank: loadColorTexture('./textures/weathered_plank_siding_diff_1k.jpg', ['#6e5841', '#544230'])
+      grass: loadColorTexture('./textures/grass_ground_diff_1k.jpg', ['#4b693a', '#3c542e'], 36),
+      bark: loadColorTexture('./textures/bark_willow_02_diff_1k.jpg', ['#594633', '#423324'], 2),
+      plank: loadColorTexture('./textures/weathered_plank_siding_diff_1k.jpg', ['#7d644a', '#614d38'], 2)
     };
 
     // =========================================================
-    // 6. ПОСТРОЕНИЕ ЗЕМЛИ, РУЧЬЯ И СТАРТОВОГО ЛАГЕРЯ
+    // 6. ЗЕМЛЯ (СТАНДАРТНЫЙ БЫСТРЫЙ VERTEX-COLOR МАТЕРИАЛ), РУЧЕЙ И ЛАГЕРЬ
     // =========================================================
     function buildTerrain() {
-      const segs = 150;
+      const segs = 96; // Лёгкая сетка для 60 FPS
       const geo = new THREE.PlaneGeometry(CONFIG.WORLD_SIZE, CONFIG.WORLD_SIZE, segs, segs);
       geo.rotateX(-Math.PI / 2);
 
       const pos = geo.attributes.position;
       const colors = new Float32Array(pos.count * 3);
 
+      const colGrass = new THREE.Color(0x9cb886);
+      const colTrail = new THREE.Color(0x9c896e);
+      const colPebble = new THREE.Color(0x9a9c99);
+      const colLeaves = new THREE.Color(0x826d4e);
+      const tmp = new THREE.Color();
+
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
         const z = pos.getZ(i);
-        const y = getTerrainHeight(x, z);
-        pos.setY(i, y);
+        pos.setY(i, getTerrainHeight(x, z));
 
         const distStream = Math.abs(x - getStreamX(z));
         const distTrail = Math.abs(x - getTrailX(z));
         const leafNoise = Math.max(0, Math.sin(x * 0.14) * Math.cos(z * 0.14));
 
-        const wPebble = THREE.MathUtils.clamp(1 - distStream / 5.2, 0, 1);
-        const wTrail = THREE.MathUtils.clamp(1 - distTrail / 2.6, 0, 1) * (1 - wPebble);
-        const wLeaves = THREE.MathUtils.clamp(leafNoise * 0.85, 0, 0.75) * (1 - wPebble) * (1 - wTrail);
+        tmp.copy(colGrass);
+        if (leafNoise > 0.2) tmp.lerp(colLeaves, leafNoise * 0.45);
+        if (distTrail < 2.6) tmp.lerp(colTrail, 1 - distTrail / 2.6);
+        if (distStream < 5.0) tmp.lerp(colPebble, 1 - distStream / 5.0);
 
-        colors[i * 3] = wTrail;
-        colors[i * 3 + 1] = wPebble;
-        colors[i * 3 + 2] = wLeaves;
+        colors[i * 3] = tmp.r;
+        colors[i * 3 + 1] = tmp.g;
+        colors[i * 3 + 2] = tmp.b;
       }
 
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
       geo.computeVertexNormals();
 
-      const mat = new THREE.MeshStandardMaterial({
+      // Используем MeshLambertMaterial: в разы быстрее PBR на мобильных GPU и без риска падения шейдера
+      const mat = new THREE.MeshLambertMaterial({
         map: textures.grass,
-        vertexColors: true,
-        roughness: 0.94,
-        metalness: 0.0
+        vertexColors: true
       });
-
-      mat.onBeforeCompile = (shader) => {
-        shader.uniforms.uTexTrail = { value: textures.trail };
-        shader.uniforms.uTexPebbles = { value: textures.pebbles };
-        shader.uniforms.uTexLeaves = { value: textures.leaves };
-
-        shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', '#include <common>\nvarying vec2 vWorldUv;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorldUv = position.xz * 0.18;');
-
-        shader.fragmentShader = shader.fragmentShader
-          .replace(
-            '#include <common>',
-            `#include <common>
-            uniform sampler2D uTexTrail;
-            uniform sampler2D uTexPebbles;
-            uniform sampler2D uTexLeaves;
-            varying vec2 vWorldUv;`
-          )
-          .replace(
-            '#include <map_fragment>',
-            `vec4 cGrass = texture2D(map, vWorldUv);
-            vec4 cTrail = texture2D(uTexTrail, vWorldUv * 1.15);
-            vec4 cPebble = texture2D(uTexPebbles, vWorldUv * 1.35);
-            vec4 cLeaves = texture2D(uTexLeaves, vWorldUv * 1.05);
-            float wT = vColor.r;
-            float wP = vColor.g;
-            float wL = vColor.b;
-            float wG = clamp(1.0 - (wT + wP + wL), 0.0, 1.0);
-            diffuseColor *= (cGrass * wG + cTrail * wT + cPebble * wP + cLeaves * wL);`
-          );
-      };
 
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.receiveShadow = true;
       scene.add(mesh);
 
+      // Ручей
       const waterGeo = new THREE.PlaneGeometry(CONFIG.WORLD_SIZE, CONFIG.WORLD_SIZE, 1, 1);
       waterGeo.rotateX(-Math.PI / 2);
-      const waterMat = new THREE.MeshStandardMaterial({
-        color: 0x3b636b,
-        roughness: 0.22,
-        metalness: 0.15,
+      const waterMat = new THREE.MeshBasicMaterial({
+        color: 0x457b87,
         transparent: true,
-        opacity: 0.82
+        opacity: 0.78
       });
       const water = new THREE.Mesh(waterGeo, waterMat);
-      water.position.y = -0.58;
+      water.position.y = -0.56;
       scene.add(water);
     }
 
     const campfires = [];
     const worldPickups = [];
 
-    function createCampfire(x, z, initialFuel = 85) {
+    function createCampfire(x, z, initialFuel = 90) {
       const y = getTerrainHeight(x, z);
       const group = new THREE.Group();
       group.position.set(x, y, z);
 
-      const stoneMat = new THREE.MeshStandardMaterial({
-        map: textures.pebbles,
-        roughness: 0.9
-      });
-      for (let i = 0; i < 9; i++) {
-        const a = (i / 9) * Math.PI * 2;
-        const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 0), stoneMat);
-        stone.position.set(Math.cos(a) * 0.56, 0.07, Math.sin(a) * 0.56);
-        stone.scale.set(1.2, 0.75, 1.0);
+      const stoneMat = new THREE.MeshLambertMaterial({ color: 0x7c7e7a });
+      const stoneGeo = new THREE.DodecahedronGeometry(0.14, 0);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const stone = new THREE.Mesh(stoneGeo, stoneMat);
+        stone.position.set(Math.cos(a) * 0.55, 0.07, Math.sin(a) * 0.55);
+        stone.scale.set(1.2, 0.7, 1.0);
         group.add(stone);
       }
 
-      const logMat = new THREE.MeshStandardMaterial({ map: textures.bark, roughness: 0.92 });
+      const logMat = new THREE.MeshLambertMaterial({ map: textures.bark });
+      const logGeo = new THREE.CylinderGeometry(0.06, 0.07, 0.72, 6);
       for (let i = 0; i < 3; i++) {
-        const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.72, 7), logMat);
+        const log = new THREE.Mesh(logGeo, logMat);
         log.position.y = 0.14;
         log.rotation.z = Math.PI * 0.36;
         log.rotation.y = (i * Math.PI * 2) / 3;
         group.add(log);
       }
 
-      const flameMat = new THREE.MeshBasicMaterial({ color: 0xff7b29 });
-      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.62, 7), flameMat);
+      const flame = new THREE.Mesh(
+        new THREE.ConeGeometry(0.24, 0.62, 6),
+        new THREE.MeshBasicMaterial({ color: 0xff842b })
+      );
       flame.position.y = 0.34;
       group.add(flame);
 
-      const light = new THREE.PointLight(0xff7722, 2.6, 13, 1.6);
-      light.position.y = 0.65;
-      group.add(light);
-
       scene.add(group);
-      const fireObj = { group, flame, light, x, y, z, fuel: initialFuel };
+      const fireObj = { group, flame, x, y, z, fuel: initialFuel };
       campfires.push(fireObj);
       return fireObj;
     }
 
     function buildStarterCamp() {
-      createCampfire(0, -1.5, 95);
+      // Костёр прямо перед игроком при старте
+      createCampfire(0, -1.8, 95);
 
-      const plankMat = new THREE.MeshStandardMaterial({
+      const plankMat = new THREE.MeshLambertMaterial({
         map: textures.plank,
-        roughness: 0.9,
         side: THREE.DoubleSide
       });
-      const postMat = new THREE.MeshStandardMaterial({
-        map: textures.bark,
-        roughness: 0.95
+      const postMat = new THREE.MeshLambertMaterial({
+        map: textures.bark
       });
 
       const shelter = new THREE.Group();
-      const sx = -2.8, sz = -3.6;
+      const sx = -2.9, sz = -3.4;
       shelter.position.set(sx, getTerrainHeight(sx, sz), sz);
       shelter.rotation.y = 0.45;
 
-      const postGeo = new THREE.CylinderGeometry(0.07, 0.08, 1.85, 7);
+      const postGeo = new THREE.CylinderGeometry(0.07, 0.08, 1.85, 6);
       [[-1.3, 0.8], [1.3, 0.8]].forEach(([px, pz]) => {
         const post = new THREE.Mesh(postGeo, postMat);
         post.position.set(px, 0.9, pz);
-        post.castShadow = true;
         shelter.add(post);
       });
 
       const roof = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.08, 2.3), plankMat);
       roof.position.set(0, 1.15, 0);
       roof.rotation.x = 0.46;
-      roof.castShadow = true;
-      roof.receiveShadow = true;
       shelter.add(roof);
 
       const bed = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 1.05), plankMat);
       bed.position.set(0, 0.12, -0.2);
-      bed.receiveShadow = true;
       shelter.add(bed);
 
       scene.add(shelter);
 
-      const chopBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.52, 10), postMat);
-      chopBlock.position.set(2.1, getTerrainHeight(2.1, -1.2) + 0.25, -1.2);
-      chopBlock.castShadow = true;
-      chopBlock.receiveShadow = true;
+      const chopBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.52, 8), postMat);
+      chopBlock.position.set(2.1, getTerrainHeight(2.1, -1.4) + 0.25, -1.4);
       scene.add(chopBlock);
     }
 
@@ -1003,44 +861,53 @@
       const y = getTerrainHeight(x, z);
       let mesh;
       if (type === 'log') {
-        const mat = new THREE.MeshStandardMaterial({ map: textures.bark, roughness: 0.92 });
-        mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.95, 8), mat);
+        mesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.12, 0.95, 6),
+          new THREE.MeshLambertMaterial({ map: textures.bark })
+        );
         mesh.rotation.z = Math.PI / 2;
         mesh.rotation.y = Math.random() * Math.PI;
         mesh.position.set(x, y + 0.12, z);
       } else {
-        const mat = new THREE.MeshStandardMaterial({ color: 0xa63a3a, roughness: 0.65 });
-        mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), mat);
+        mesh = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.18, 0),
+          new THREE.MeshLambertMaterial({ color: 0xb53f3f })
+        );
         mesh.scale.set(1.3, 0.65, 0.9);
         mesh.position.set(x, y + 0.14, z);
       }
-      mesh.castShadow = true;
       scene.add(mesh);
       worldPickups.push({ type, mesh, x, y, z, amount });
     }
 
     // =========================================================
-    // 7. ALPHA CUTOUT ДЛЯ ХВОИ И КОНВЕРТАЦИЯ МОДЕЛЕЙ В INSTANCEDMESH
+    // 7. ALPHA CUTOUT (alphaTest = 0.5, transparent = false)
     // =========================================================
-    function applyAlphaCutoutMaterial(mat, isFoliageHint = false) {
-      if (!mat) return;
-      const name = (mat.name || '').toLowerCase();
-      const hasAlpha = Boolean(mat.transparent || mat.alphaMap || isFoliageHint ||
+    function convertToFastCutoutMaterial(origMat, isFoliageHint = false) {
+      const name = ((origMat && origMat.name) || '').toLowerCase();
+      const map = origMat ? origMat.map : null;
+      const hasAlpha = Boolean(
+        (origMat && (origMat.transparent || origMat.alphaMap)) || isFoliageHint ||
         name.includes('leaf') || name.includes('leaves') || name.includes('needle') ||
-        name.includes('pine') || name.includes('branch') || name.includes('foliage') || name.includes('grass'));
+        name.includes('pine') || name.includes('branch') || name.includes('foliage') || name.includes('grass')
+      );
+
+      const mat = new THREE.MeshLambertMaterial({
+        map: map || null,
+        color: (origMat && origMat.color) ? origMat.color : new THREE.Color(0xffffff),
+        side: hasAlpha ? THREE.DoubleSide : THREE.FrontSide
+      });
 
       if (hasAlpha && mat.map) {
+        // Обязательный Alpha Cutout для мобильного GPU
         mat.alphaTest = 0.5;
         mat.transparent = false;
         mat.depthWrite = true;
-        mat.side = THREE.DoubleSide;
       } else {
-        mat.transparent = false;
         mat.alphaTest = 0;
+        mat.transparent = false;
       }
-      mat.roughness = Math.max(mat.roughness ?? 0.85, 0.78);
-      mat.metalness = 0.0;
-      mat.needsUpdate = true;
+      return mat;
     }
 
     function normalizeGeometryForMerge(geo) {
@@ -1075,22 +942,25 @@
           mName.includes('foliage') || mName.includes('crown') || mName.includes('branch')
         );
 
-        applyAlphaCutoutMaterial(origMat, isFoliage);
+        const fastMat = convertToFastCutoutMaterial(origMat, isFoliage);
+        child.material = fastMat;
 
         const g = normalizeGeometryForMerge(child.geometry);
         g.applyMatrix4(child.matrixWorld);
 
         if (isFoliage) {
           foliageGeos.push(g);
-          if (!foliageMat) foliageMat = origMat.clone();
+          if (!foliageMat) foliageMat = fastMat;
         } else {
           trunkGeos.push(g);
-          if (!trunkMat) trunkMat = origMat.clone();
+          if (!trunkMat) trunkMat = fastMat;
         }
       });
 
       if (foliageGeos.length === 0 && trunkGeos.length > 0 && trunkMat && trunkMat.map) {
-        applyAlphaCutoutMaterial(trunkMat, true);
+        trunkMat.alphaTest = 0.5;
+        trunkMat.transparent = false;
+        trunkMat.side = THREE.DoubleSide;
         return {
           trunkGeo: null,
           trunkMat: null,
@@ -1109,18 +979,18 @@
 
     function createProceduralFallbackPine(isSmall = false) {
       const group = new THREE.Group();
-      const h = isSmall ? 3.2 : 6.8;
+      const h = isSmall ? 3.2 : 6.6;
       const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.08, isSmall ? 0.16 : 0.28, h * 0.55, 7),
-        new THREE.MeshStandardMaterial({ map: textures.bark, roughness: 0.95 })
+        new THREE.CylinderGeometry(0.08, isSmall ? 0.16 : 0.28, h * 0.55, 6),
+        new THREE.MeshLambertMaterial({ map: textures.bark })
       );
       trunk.position.y = h * 0.275;
       group.add(trunk);
 
-      const foliageMat = new THREE.MeshStandardMaterial({ color: 0x264226, roughness: 0.9 });
+      const foliageMat = new THREE.MeshLambertMaterial({ color: 0x2d522c });
       for (let i = 0; i < 3; i++) {
         const cone = new THREE.Mesh(
-          new THREE.ConeGeometry((isSmall ? 1.05 : 1.9) * (1 - i * 0.22), h * 0.34, 7),
+          new THREE.ConeGeometry((isSmall ? 1.05 : 1.85) * (1 - i * 0.22), h * 0.34, 6),
           foliageMat
         );
         cone.position.y = h * (0.45 + i * 0.2);
@@ -1130,7 +1000,7 @@
     }
 
     // =========================================================
-    // 8. ГИБРИДНАЯ СИСТЕМА ЛЕСА (INSTANCEDMESH + 25М ИНТЕРАКТИВ)
+    // 8. ГИБРИДНАЯ СИСТЕМА СОСЕН (INSTANCEDMESH + 22М ИНТЕРАКТИВ)
     // =========================================================
     const trees = [];
     const instancedMeshes = {
@@ -1177,12 +1047,6 @@
       }
       const tmpl = type === 'big' ? bigTemplate : smallTemplate;
       const clone = tmpl.clone(true);
-      clone.traverse((c) => {
-        if (c.isMesh) {
-          c.castShadow = true;
-          c.receiveShadow = true;
-        }
-      });
       scene.add(clone);
       return clone;
     }
@@ -1198,30 +1062,23 @@
       bigTemplate = bigGltf ? bigGltf.scene : createProceduralFallbackPine(false);
       smallTemplate = smallGltf ? smallGltf.scene : createProceduralFallbackPine(true);
 
-      bigTemplate.traverse((c) => c.isMesh && applyAlphaCutoutMaterial(c.material));
-      smallTemplate.traverse((c) => c.isMesh && applyAlphaCutoutMaterial(c.material));
-
       const bigSplit = extractSplitSpecies(bigTemplate);
       const smallSplit = extractSplitSpecies(smallTemplate);
 
       if (bigSplit.trunkGeo) {
         instancedMeshes.bigTrunk = new THREE.InstancedMesh(bigSplit.trunkGeo, bigSplit.trunkMat, CONFIG.BIG_PINE_COUNT);
-        instancedMeshes.bigTrunk.frustumCulled = false;
         scene.add(instancedMeshes.bigTrunk);
       }
       if (bigSplit.foliageGeo) {
         instancedMeshes.bigFoliage = new THREE.InstancedMesh(bigSplit.foliageGeo, bigSplit.foliageMat, CONFIG.BIG_PINE_COUNT);
-        instancedMeshes.bigFoliage.frustumCulled = false;
         scene.add(instancedMeshes.bigFoliage);
       }
       if (smallSplit.trunkGeo) {
         instancedMeshes.smallTrunk = new THREE.InstancedMesh(smallSplit.trunkGeo, smallSplit.trunkMat, CONFIG.SMALL_PINE_COUNT);
-        instancedMeshes.smallTrunk.frustumCulled = false;
         scene.add(instancedMeshes.smallTrunk);
       }
       if (smallSplit.foliageGeo) {
         instancedMeshes.smallFoliage = new THREE.InstancedMesh(smallSplit.foliageGeo, smallSplit.foliageMat, CONFIG.SMALL_PINE_COUNT);
-        instancedMeshes.smallFoliage.frustumCulled = false;
         scene.add(instancedMeshes.smallFoliage);
       }
 
@@ -1230,12 +1087,12 @@
         let attempts = 0;
         while (placed < count && attempts < count * 8) {
           attempts++;
-          const x = (Math.random() - 0.5) * (CONFIG.WORLD_SIZE - 18);
-          const z = (Math.random() - 0.5) * (CONFIG.WORLD_SIZE - 18);
+          const x = (Math.random() - 0.5) * (CONFIG.WORLD_SIZE - 16);
+          const z = (Math.random() - 0.5) * (CONFIG.WORLD_SIZE - 16);
 
-          if (Math.hypot(x, z) < 7.5) continue;
+          if (Math.hypot(x, z) < 6.5) continue;
           if (Math.abs(x - getStreamX(z)) < 4.5) continue;
-          if (Math.abs(x - getTrailX(z)) < 2.4) continue;
+          if (Math.abs(x - getTrailX(z)) < 2.3) continue;
 
           const y = getTerrainHeight(x, z);
           const rotY = Math.random() * Math.PI * 2;
@@ -1285,12 +1142,13 @@
 
       grassGltf.scene.traverse((c) => {
         if (!c.isMesh || !c.geometry) return;
-        const m = Array.isArray(c.material) ? c.material[0] : c.material;
-        if (m) {
-          if (!m.map) m.map = textures.grass;
-          applyAlphaCutoutMaterial(m, true);
-          if (!grassMat) grassMat = m;
-        }
+        const origM = Array.isArray(c.material) ? c.material[0] : c.material;
+        const m = convertToFastCutoutMaterial(origM, true);
+        if (!m.map) m.map = textures.grass;
+        m.alphaTest = 0.5;
+        m.transparent = false;
+        if (!grassMat) grassMat = m;
+
         const g = normalizeGeometryForMerge(c.geometry);
         g.applyMatrix4(c.matrixWorld);
         geos.push(g);
@@ -1299,17 +1157,16 @@
       if (!geos.length || !grassMat) return;
       const merged = mergeGeometries(geos, false);
       const inst = new THREE.InstancedMesh(merged, grassMat, CONFIG.GRASS_PATCH_COUNT);
-      inst.frustumCulled = false;
 
       let idx = 0;
       for (let i = 0; i < CONFIG.GRASS_PATCH_COUNT * 2 && idx < CONFIG.GRASS_PATCH_COUNT; i++) {
-        const x = (Math.random() - 0.5) * 150;
-        const z = (Math.random() - 0.5) * 150;
+        const x = (Math.random() - 0.5) * 95;
+        const z = (Math.random() - 0.5) * 95;
         if (Math.abs(x - getStreamX(z)) < 3.8) continue;
         const y = getTerrainHeight(x, z);
         dummy.position.set(x, y, z);
         dummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
-        dummy.scale.setScalar(0.9 + Math.random() * 0.7);
+        dummy.scale.setScalar(0.9 + Math.random() * 0.6);
         dummy.updateMatrix();
         inst.setMatrixAt(idx++, dummy.matrix);
       }
@@ -1319,7 +1176,7 @@
     }
 
     // =========================================================
-    // 9. ОРУЖИЕ ОТ ПЕРВОГО ЛИЦА: ТОПОР (GLTF) И ОХОТНИЧИЙ НОЖ
+    // 9. ТОПОР (GLTF) И ОХОТНИЧИЙ НОЖ В РУКЕ
     // =========================================================
     const viewmodelRoot = new THREE.Group();
     camera.add(viewmodelRoot);
@@ -1329,55 +1186,55 @@
 
     function buildViewmodels(axeGltf) {
       if (axeGltf) {
-        axeModel = axeGltf.scene;
-        axeModel.traverse((c) => {
+        const raw = axeGltf.scene;
+        raw.traverse((c) => {
           if (c.isMesh && c.material) {
-            c.material.roughness = 0.72;
-            c.material.metalness = 0.25;
-            c.castShadow = false;
+            c.material = convertToFastCutoutMaterial(c.material, false);
           }
         });
-        const box = new THREE.Box3().setFromObject(axeModel);
+        // Центрируем и масштабируем топор строго под руку
+        const box = new THREE.Box3().setFromObject(raw);
         const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
         box.getSize(size);
+        box.getCenter(center);
         const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const normScale = 0.68 / maxDim;
-        axeModel.scale.setScalar(normScale);
-        axeModel.position.set(0.32, -0.34, -0.52);
-        axeModel.rotation.set(0.18, -0.35, 0.12);
+        const s = 0.58 / maxDim;
+
+        axeModel = new THREE.Group();
+        raw.position.sub(center);
+        axeModel.add(raw);
+        axeModel.scale.setScalar(s);
+        axeModel.position.set(0.32, -0.28, -0.52);
+        axeModel.rotation.set(0.2, -0.4, 0.15);
       } else {
         axeModel = new THREE.Group();
         const handle = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.022, 0.028, 0.65, 8),
-          new THREE.MeshStandardMaterial({ map: textures.plank, roughness: 0.85 })
+          new THREE.CylinderGeometry(0.022, 0.028, 0.62, 7),
+          new THREE.MeshLambertMaterial({ map: textures.plank })
         );
         const head = new THREE.Mesh(
           new THREE.BoxGeometry(0.18, 0.11, 0.035),
-          new THREE.MeshStandardMaterial({ color: 0x6f777d, metalness: 0.7, roughness: 0.35 })
+          new THREE.MeshLambertMaterial({ color: 0x7a8288 })
         );
-        head.position.set(0.06, 0.25, 0);
+        head.position.set(0.06, 0.24, 0);
         axeModel.add(handle, head);
-        axeModel.position.set(0.32, -0.34, -0.52);
+        axeModel.position.set(0.32, -0.32, -0.52);
         axeModel.rotation.set(0.25, -0.3, 0.1);
       }
       viewmodelRoot.add(axeModel);
 
       knifeModel = new THREE.Group();
       const grip = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.018, 0.021, 0.14, 8),
-        new THREE.MeshStandardMaterial({ map: textures.bark, roughness: 0.85 })
+        new THREE.CylinderGeometry(0.018, 0.021, 0.14, 7),
+        new THREE.MeshLambertMaterial({ map: textures.bark })
       );
-      const guard = new THREE.Mesh(
-        new THREE.BoxGeometry(0.055, 0.014, 0.03),
-        new THREE.MeshStandardMaterial({ color: 0x9c8248, metalness: 0.7, roughness: 0.35 })
-      );
-      guard.position.y = 0.075;
       const blade = new THREE.Mesh(
         new THREE.BoxGeometry(0.028, 0.18, 0.006),
-        new THREE.MeshStandardMaterial({ color: 0xc8d0d6, metalness: 0.85, roughness: 0.25 })
+        new THREE.MeshLambertMaterial({ color: 0xd0d8de })
       );
-      blade.position.y = 0.17;
-      knifeModel.add(grip, guard, blade);
+      blade.position.y = 0.16;
+      knifeModel.add(grip, blade);
       knifeModel.position.set(0.3, -0.28, -0.45);
       knifeModel.rotation.set(0.55, -0.35, 0.2);
       knifeModel.visible = false;
@@ -1385,16 +1242,15 @@
     }
 
     // =========================================================
-    // 10. ДИКИЕ ЖИВОТНЫЕ ДЛЯ ОХОТЫ (ЗАЙЦЫ И КАБАНЫ)
+    // 10. ДИКИЕ ЖИВОТНЫЕ (ЗАЙЦЫ И КАБАНЫ)
     // =========================================================
     const animals = [];
 
     function spawnAnimal(kind, x, z) {
       const group = new THREE.Group();
       const isBoar = kind === 'boar';
-      const bodyMat = new THREE.MeshStandardMaterial({
-        color: isBoar ? 0x47382b : 0x8f8578,
-        roughness: 0.92
+      const bodyMat = new THREE.MeshLambertMaterial({
+        color: isBoar ? 0x544233 : 0x9c9284
       });
 
       const body = new THREE.Mesh(
@@ -1402,7 +1258,6 @@
         bodyMat
       );
       body.position.y = isBoar ? 0.44 : 0.22;
-      body.castShadow = true;
       group.add(body);
 
       const head = new THREE.Mesh(
@@ -1412,22 +1267,13 @@
       head.position.set(0, isBoar ? 0.48 : 0.28, isBoar ? 0.56 : 0.24);
       group.add(head);
 
-      if (!isBoar) {
-        const earGeo = new THREE.BoxGeometry(0.04, 0.18, 0.05);
-        const e1 = new THREE.Mesh(earGeo, bodyMat);
-        e1.position.set(-0.045, 0.42, 0.2);
-        const e2 = e1.clone();
-        e2.position.x = 0.045;
-        group.add(e1, e2);
-      }
-
       const y = getTerrainHeight(x, z);
       group.position.set(x, y, z);
       scene.add(group);
 
       animals.push({
         kind,
-        name: isBoar ? 'Лесной кабан' : 'Заяц-беляк',
+        name: isBoar ? 'Лесной кабан' : 'Заяц',
         group,
         x, y, z,
         dir: Math.random() * Math.PI * 2,
@@ -1439,20 +1285,20 @@
     }
 
     function initWildlife() {
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        const r = 18 + Math.random() * 45;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const r = 16 + Math.random() * 35;
         spawnAnimal('hare', Math.cos(a) * r, Math.sin(a) * r);
       }
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + 0.5;
-        const r = 24 + Math.random() * 55;
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + 0.5;
+        const r = 22 + Math.random() * 45;
         spawnAnimal('boar', Math.cos(a) * r, Math.sin(a) * r);
       }
     }
 
     // =========================================================
-    // 11. УПРАВЛЕНИЕ (ДЖОЙСТИК, ОБЗОР КАМЕРОЙ, КНОПКИ, КЛАВИАТУРА)
+    // 11. СЕНСОРНОЕ УПРАВЛЕНИЕ
     // =========================================================
     const moveInput = { x: 0, z: 0 };
     const keys = {};
@@ -1471,9 +1317,7 @@
     joyZone.addEventListener('touchmove', (e) => {
       e.preventDefault();
       for (const t of e.changedTouches) {
-        if (t.identifier === joyTouchId) {
-          updateJoystick(t.clientX, t.clientY);
-        }
+        if (t.identifier === joyTouchId) updateJoystick(t.clientX, t.clientY);
       }
     }, { passive: false });
 
@@ -1528,8 +1372,8 @@
           const dy = t.clientY - lastLookY;
           lastLookX = t.clientX;
           lastLookY = t.clientY;
-          state.yaw -= dx * 0.0042;
-          state.pitch = THREE.MathUtils.clamp(state.pitch - dy * 0.0036, -1.25, 1.25);
+          state.yaw -= dx * 0.0044;
+          state.pitch = THREE.MathUtils.clamp(state.pitch - dy * 0.0038, -1.25, 1.25);
         }
       }
     }, { passive: true });
@@ -1559,7 +1403,7 @@
       toastEl.textContent = msg;
       toastEl.style.opacity = '1';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2200);
+      toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 2000);
     }
 
     function selectSlot(idx) {
@@ -1606,10 +1450,11 @@
       if (state.slot === 2) {
         if (state.logs >= 2) {
           state.logs -= 2;
-          const forward = new THREE.Vector3(0, 0, -2.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.yaw);
-          createCampfire(camera.position.x + forward.x, camera.position.z + forward.z, 80);
+          const fx = -Math.sin(state.yaw) * 2.2;
+          const fz = -Math.cos(state.yaw) * 2.2;
+          createCampfire(camera.position.x + fx, camera.position.z + fz, 85);
           sound.playPickup();
-          showToast('Разведён новый лесной костёр (-2 полена)');
+          showToast('Разведён костёр (-2 полена)');
         } else {
           showToast('Нужно 2 полена для костра');
         }
@@ -1622,20 +1467,20 @@
           state.food = Math.min(100, state.food + 38);
           state.hp = Math.min(100, state.hp + 15);
           sound.playPickup();
-          showToast('Съедено жареное мясо (+38 сытости, +15 HP)');
+          showToast('Съедено жареное мясо (+38 сытости)');
         } else if (state.rawMeat > 0) {
           state.rawMeat--;
           state.food = Math.min(100, state.food + 14);
           state.hp = Math.max(5, state.hp - 8);
           showToast('Сырое мясо: лучше пожарить на костре!');
         } else {
-          showToast('Нет мяса в рюкзаке');
+          showToast('Нет мяса');
         }
         return;
       }
 
       if (state.swingTimer <= 0) {
-        state.swingTimer = state.slot === 1 ? 0.32 : 0.46;
+        state.swingTimer = state.slot === 1 ? 0.3 : 0.42;
         state.swingHitDone = false;
       }
     });
@@ -1663,12 +1508,9 @@
     const targetInfoEl = document.getElementById('target-info');
     let currentInteractTarget = null;
 
-    function getLookDirectionXZ() {
-      return new THREE.Vector2(-Math.sin(state.yaw), -Math.cos(state.yaw)).normalize();
-    }
-
     function executeMeleeHit() {
-      const look = getLookDirectionXZ();
+      const lx = -Math.sin(state.yaw);
+      const lz = -Math.cos(state.yaw);
       const px = camera.position.x;
       const pz = camera.position.z;
 
@@ -1682,8 +1524,8 @@
           const dz = t.z - pz;
           const dist = Math.hypot(dx, dz);
           if (dist > bestDist) continue;
-          const dot = (dx * look.x + dz * look.y) / (dist || 1);
-          if (dot > 0.65) {
+          const dot = (dx * lx + dz * lz) / (dist || 1);
+          if (dot > 0.62) {
             bestDist = dist;
             bestTree = t;
           }
@@ -1692,7 +1534,7 @@
         if (bestTree) {
           sound.playChop();
           bestTree.hp -= 25;
-          bestTree.shakeTime = 0.25;
+          bestTree.shakeTime = 0.24;
           if (bestTree.hp <= 0) {
             bestTree.state = 'falling';
             bestTree.fallDir = state.yaw;
@@ -1712,15 +1554,15 @@
         const dz = a.z - pz;
         const dist = Math.hypot(dx, dz);
         if (dist > 3.1) continue;
-        const dot = (dx * look.x + dz * look.y) / (dist || 1);
-        if (dot > 0.6) {
+        const dot = (dx * lx + dz * lz) / (dist || 1);
+        if (dot > 0.58) {
           sound.playChop();
           a.hp -= dmg;
           if (a.hp <= 0) {
             a.alive = false;
             a.group.rotation.z = Math.PI / 2;
             a.group.position.y = getTerrainHeight(a.x, a.z) + 0.12;
-            showToast(`Добыча: ${a.name}. Подойдите, чтобы разделать.`);
+            showToast(`Добыча: ${a.name}. Нажмите [ВЗЯТЬ]`);
           } else {
             a.dir = Math.atan2(dx, dz);
             a.timer = 3.0;
@@ -1737,31 +1579,29 @@
 
       for (let i = 0; i < worldPickups.length; i++) {
         const p = worldPickups[i];
-        if (Math.hypot(p.x - px, p.z - pz) < 2.6) {
+        if ((p.x - px) ** 2 + (p.z - pz) ** 2 < 6.8) {
           currentInteractTarget = { kind: 'pickup', index: i, item: p };
-          targetInfoEl.textContent = p.type === 'log' ? 'Полено • Нажмите [ВЗЯТЬ]' : 'Мясо • Нажмите [ВЗЯТЬ]';
+          targetInfoEl.textContent = p.type === 'log' ? 'Полено • [ВЗЯТЬ]' : 'Мясо • [ВЗЯТЬ]';
           targetInfoEl.style.display = 'block';
           return;
         }
       }
 
       for (const a of animals) {
-        if (!a.alive && !a.harvested && Math.hypot(a.x - px, a.z - pz) < 2.6) {
+        if (!a.alive && !a.harvested && (a.x - px) ** 2 + (a.z - pz) ** 2 < 6.8) {
           currentInteractTarget = { kind: 'harvest', animal: a };
-          targetInfoEl.textContent = `${a.name} • Нажмите [ВЗЯТЬ] чтобы разделать`;
+          targetInfoEl.textContent = `${a.name} • [ВЗЯТЬ] разделать`;
           targetInfoEl.style.display = 'block';
           return;
         }
       }
 
       for (const f of campfires) {
-        if (Math.hypot(f.x - px, f.z - pz) < 2.7) {
+        if ((f.x - px) ** 2 + (f.z - pz) ** 2 < 7.3) {
           currentInteractTarget = { kind: 'fire', fire: f };
-          if (state.rawMeat > 0 && f.fuel > 5) {
-            targetInfoEl.textContent = `Костёр (${Math.round(f.fuel)}%) • [ВЗЯТЬ]: пожарить мясо`;
-          } else {
-            targetInfoEl.textContent = `Костёр (${Math.round(f.fuel)}%) • [ВЗЯТЬ]: подкинуть полено`;
-          }
+          targetInfoEl.textContent = (state.rawMeat > 0 && f.fuel > 5)
+            ? `Костёр (${Math.round(f.fuel)}%) • [ВЗЯТЬ]: пожарить мясо`
+            : `Костёр (${Math.round(f.fuel)}%) • [ВЗЯТЬ]: подкинуть полено`;
           targetInfoEl.style.display = 'block';
           return;
         }
@@ -1769,7 +1609,7 @@
 
       if (Math.abs(px - getStreamX(pz)) < 3.4) {
         currentInteractTarget = { kind: 'water' };
-        targetInfoEl.textContent = 'Лесной ручей • Нажмите [ВЗЯТЬ] чтобы попить';
+        targetInfoEl.textContent = 'Лесной ручей • [ВЗЯТЬ] попить';
         targetInfoEl.style.display = 'block';
         return;
       }
@@ -1786,10 +1626,10 @@
         worldPickups.splice(index, 1);
         if (item.type === 'log') {
           state.logs += item.amount;
-          showToast(`Подобрано полено (всего: ${state.logs})`);
+          showToast(`Подобрано полено (${state.logs})`);
         } else {
           state.rawMeat += item.amount;
-          showToast(`Подобрано мясо`);
+          showToast('Подобрано мясо');
         }
         sound.playPickup();
         return;
@@ -1802,7 +1642,7 @@
         const gain = animal.kind === 'boar' ? 3 : 1;
         state.rawMeat += gain;
         sound.playPickup();
-        showToast(`Разделано: +${gain} сырого мяса`);
+        showToast(`Добыто сырого мяса: +${gain}`);
         return;
       }
 
@@ -1812,12 +1652,12 @@
           state.rawMeat--;
           state.cookedMeat++;
           sound.playPickup();
-          showToast('Мясо пожарено на углях! (Слот 4)');
+          showToast('Мясо пожарено! (Слот 4)');
         } else if (state.logs > 0) {
           state.logs--;
           fire.fuel = Math.min(100, fire.fuel + 45);
           sound.playPickup();
-          showToast('Полено подброшено в костёр');
+          showToast('Полено добавлено в костёр');
         } else {
           showToast('Нет дров — срубите сосну топором');
         }
@@ -1827,34 +1667,36 @@
       if (currentInteractTarget.kind === 'water') {
         state.water = Math.min(100, state.water + 45);
         sound.playStep(true);
-        showToast('Вы напились холодной воды из ручья (+45 жажды)');
+        showToast('Жажда утолена (+45)');
       }
     }
 
     // =========================================================
-    // 13. ИГРОВОЙ ЦИКЛ: ДВИЖЕНИЕ, ДЕРЕВЬЯ, ЖИВОТНЫЕ, АТМОСФЕРА
+    // 13. ИГРОВОЙ ЦИКЛ (60 FPS)
     // =========================================================
     let treeSyncTimer = 0;
+    const actR2 = CONFIG.ACTIVE_TREE_RADIUS ** 2;
+    const deactR2 = CONFIG.DEACTIVATE_TREE_RADIUS ** 2;
 
     function updateTrees(dt) {
       const px = camera.position.x;
       const pz = camera.position.z;
 
       treeSyncTimer += dt;
-      const doDistanceScan = treeSyncTimer >= 0.25;
-      if (doDistanceScan) treeSyncTimer = 0;
+      const doScan = treeSyncTimer >= 0.25;
+      if (doScan) treeSyncTimer = 0;
 
       for (const t of trees) {
-        if (doDistanceScan) {
-          const dist = Math.hypot(t.x - px, t.z - pz);
-          if (t.state === 'instanced' && dist <= CONFIG.ACTIVE_TREE_RADIUS) {
+        if (doScan) {
+          const d2 = (t.x - px) ** 2 + (t.z - pz) ** 2;
+          if (t.state === 'instanced' && d2 <= actR2) {
             t.state = 'active';
             setTreeInstanceVisible(t, false);
             t.activeGroup = acquireActiveTreeGroup(t.type);
             t.activeGroup.position.set(t.x, t.y, t.z);
             t.activeGroup.rotation.set(0, t.rotY, 0);
             t.activeGroup.scale.setScalar(t.scale);
-          } else if (t.state === 'active' && dist > CONFIG.DEACTIVATE_TREE_RADIUS && t.hp === t.maxHp) {
+          } else if (t.state === 'active' && d2 > deactR2 && t.hp === t.maxHp) {
             t.state = 'instanced';
             releaseActiveTreeGroup(t.type, t.activeGroup);
             t.activeGroup = null;
@@ -1864,13 +1706,11 @@
 
         if (t.state === 'active' && t.shakeTime > 0 && t.activeGroup) {
           t.shakeTime -= dt;
-          const wobble = Math.sin(t.shakeTime * 55) * 0.045;
-          t.activeGroup.rotation.z = wobble;
-          if (t.shakeTime <= 0) t.activeGroup.rotation.z = 0;
+          t.activeGroup.rotation.z = t.shakeTime > 0 ? Math.sin(t.shakeTime * 55) * 0.045 : 0;
         }
 
         if (t.state === 'falling' && t.activeGroup) {
-          t.fallProgress += dt * 0.85;
+          t.fallProgress += dt * 0.9;
           const ease = Math.min(1, t.fallProgress * t.fallProgress);
           t.activeGroup.rotation.order = 'YXZ';
           t.activeGroup.rotation.y = t.fallDir;
@@ -1882,8 +1722,8 @@
             const fwdX = -Math.sin(t.fallDir);
             const fwdZ = -Math.cos(t.fallDir);
             for (let i = 0; i < logsDrop; i++) {
-              const distAlong = 1.6 + i * 1.25;
-              spawnPickup('log', t.x + fwdX * distAlong + (Math.random() - 0.5) * 0.5, t.z + fwdZ * distAlong + (Math.random() - 0.5) * 0.5, 1);
+              const distAlong = 1.5 + i * 1.2;
+              spawnPickup('log', t.x + fwdX * distAlong + (Math.random() - 0.5) * 0.4, t.z + fwdZ * distAlong + (Math.random() - 0.5) * 0.4, 1);
             }
           }
         }
@@ -1893,7 +1733,7 @@
     function updateWildlife(dt) {
       const px = camera.position.x;
       const pz = camera.position.z;
-      const detectRadius = state.crouching ? 5.5 : (state.sprinting ? 17.0 : 11.5);
+      const detectR2 = (state.crouching ? 5.5 : (state.sprinting ? 16.0 : 11.0)) ** 2;
 
       for (const a of animals) {
         if (!a.alive) continue;
@@ -1901,10 +1741,10 @@
 
         const dx = a.x - px;
         const dz = a.z - pz;
-        const distPlayer = Math.hypot(dx, dz);
+        const d2 = dx * dx + dz * dz;
 
         let speed = a.kind === 'boar' ? 1.5 : 1.8;
-        if (distPlayer < detectRadius) {
+        if (d2 < detectR2) {
           a.dir = Math.atan2(dx, dz);
           speed = a.kind === 'boar' ? 4.4 : 5.6;
         } else if (a.timer <= 0) {
@@ -1912,13 +1752,11 @@
           a.timer = 2 + Math.random() * 4;
         }
 
-        const nx = THREE.MathUtils.clamp(a.x + Math.sin(a.dir) * speed * dt, -120, 120);
-        const nz = THREE.MathUtils.clamp(a.z + Math.cos(a.dir) * speed * dt, -120, 120);
-        a.x = nx;
-        a.z = nz;
-        a.y = getTerrainHeight(nx, nz);
+        a.x = THREE.MathUtils.clamp(a.x + Math.sin(a.dir) * speed * dt, -95, 95);
+        a.z = THREE.MathUtils.clamp(a.z + Math.cos(a.dir) * speed * dt, -95, 95);
+        a.y = getTerrainHeight(a.x, a.z);
 
-        a.group.position.set(a.x, a.y + Math.abs(Math.sin(performance.now() * 0.009 * speed)) * 0.06, a.z);
+        a.group.position.set(a.x, a.y, a.z);
         a.group.rotation.y = a.dir;
       }
     }
@@ -1942,8 +1780,8 @@
       const vx = (ix * cosY + iz * sinY) * speed;
       const vz = (-ix * sinY + iz * cosY) * speed;
 
-      let nextX = THREE.MathUtils.clamp(camera.position.x + vx * dt, -125, 125);
-      let nextZ = THREE.MathUtils.clamp(camera.position.z + vz * dt, -125, 125);
+      let nextX = THREE.MathUtils.clamp(camera.position.x + vx * dt, -98, 98);
+      let nextZ = THREE.MathUtils.clamp(camera.position.z + vz * dt, -98, 98);
 
       const playerR = 0.38;
       for (const t of trees) {
@@ -1981,32 +1819,27 @@
         state.stepTimer -= dt * (state.sprinting ? 1.5 : 1.0);
         if (state.stepTimer <= 0) {
           state.stepTimer = 0.48;
-          const inWater = Math.abs(nextX - getStreamX(nextZ)) < 2.2;
-          sound.playStep(inWater);
+          sound.playStep(Math.abs(nextX - getStreamX(nextZ)) < 2.2);
         }
       } else {
         state.walkBob = 0;
       }
 
       camera.rotation.y = state.yaw;
-      camera.rotation.x = state.pitch + Math.sin(state.walkBob) * 0.012;
+      camera.rotation.x = state.pitch + Math.sin(state.walkBob) * 0.01;
 
-      sunLight.position.set(nextX + 32, groundY + 52, nextZ + 22);
-      sunLight.target.position.set(nextX, groundY, nextZ);
-      sunLight.target.updateMatrixWorld();
-
-      const bobX = Math.cos(state.walkBob * 0.5) * 0.015;
-      const bobY = Math.abs(Math.sin(state.walkBob * 0.5)) * 0.015;
+      const bobX = Math.cos(state.walkBob * 0.5) * 0.014;
+      const bobY = Math.abs(Math.sin(state.walkBob * 0.5)) * 0.014;
       viewmodelRoot.position.set(bobX, -bobY, 0);
 
       if (state.swingTimer > 0) {
-        const total = state.slot === 1 ? 0.32 : 0.46;
+        const total = state.slot === 1 ? 0.3 : 0.42;
         state.swingTimer -= dt;
         const p = 1 - Math.max(0, state.swingTimer / total);
         const swingAngle = Math.sin(p * Math.PI) * 1.15;
         viewmodelRoot.rotation.set(-swingAngle * 0.85, swingAngle * 0.25, swingAngle * 0.3);
 
-        if (p > 0.42 && !state.swingHitDone) {
+        if (p > 0.4 && !state.swingHitDone) {
           state.swingHitDone = true;
           executeMeleeHit();
         }
@@ -2015,84 +1848,80 @@
       }
     }
 
-    function updateSurvivalAndSky(dt) {
-      state.timeOfDay = (state.timeOfDay + dt * 0.0022) % 1;
-      const sunAngle = (state.timeOfDay - 0.25) * Math.PI * 2;
-      const dayFactor = THREE.MathUtils.clamp(Math.sin(sunAngle) * 0.7 + 0.5, 0.08, 1.0);
+    const skyDay = new THREE.Color(0x9ec0d1);
+    const skyNight = new THREE.Color(0x16212e);
+    const skyCur = new THREE.Color();
+    let hudTimer = 0;
 
-      const skyDay = new THREE.Color(0x9cb4a7);
-      const skyNight = new THREE.Color(0x0d141c);
-      const skyColor = skyNight.clone().lerp(skyDay, dayFactor);
-      scene.background.copy(skyColor);
-      scene.fog.color.copy(skyColor);
-      sunLight.intensity = dayFactor * 1.9;
-      hemiLight.intensity = 0.22 + dayFactor * 0.68;
+    function updateSurvivalAndSky(dt) {
+      state.timeOfDay = (state.timeOfDay + dt * 0.002) % 1;
+      const sunAngle = (state.timeOfDay - 0.25) * Math.PI * 2;
+      const dayFactor = THREE.MathUtils.clamp(Math.sin(sunAngle) * 0.7 + 0.65, 0.25, 1.0);
+
+      skyCur.copy(skyNight).lerp(skyDay, dayFactor);
+      scene.background.copy(skyCur);
+      scene.fog.color.copy(skyCur);
+      sunLight.intensity = dayFactor * 1.45;
+      hemiLight.intensity = 0.5 + dayFactor * 0.85;
 
       let nearFire = false;
       for (const f of campfires) {
         if (f.fuel > 0) {
-          f.fuel = Math.max(0, f.fuel - dt * 0.35);
-          const flicker = 0.85 + Math.sin(performance.now() * 0.018 + f.x) * 0.2;
+          f.fuel = Math.max(0, f.fuel - dt * 0.32);
           const ratio = Math.min(1, f.fuel / 30);
           f.flame.visible = true;
-          f.flame.scale.set(ratio, ratio * flicker, ratio);
-          f.light.intensity = 2.6 * ratio * flicker;
-          if (Math.hypot(camera.position.x - f.x, camera.position.z - f.z) < 4.5) {
+          f.flame.scale.set(ratio, ratio * (0.9 + Math.sin(performance.now() * 0.02) * 0.15), ratio);
+          if ((camera.position.x - f.x) ** 2 + (camera.position.z - f.z) ** 2 < 20) {
             nearFire = true;
           }
         } else {
           f.flame.visible = false;
-          f.light.intensity = 0;
         }
       }
 
-      state.food = Math.max(0, state.food - dt * 0.14);
-      state.water = Math.max(0, state.water - dt * 0.2);
-
-      if (nearFire) {
-        state.warmth = Math.min(100, state.warmth + dt * 4.5);
-      } else {
-        const coldRate = dayFactor < 0.35 ? 0.35 : 0.08;
-        state.warmth = Math.max(0, state.warmth - dt * coldRate);
-      }
+      state.food = Math.max(0, state.food - dt * 0.12);
+      state.water = Math.max(0, state.water - dt * 0.18);
+      state.warmth = nearFire
+        ? Math.min(100, state.warmth + dt * 4.5)
+        : Math.max(0, state.warmth - dt * (dayFactor < 0.4 ? 0.28 : 0.06));
 
       if (state.food <= 0 || state.water <= 0 || state.warmth <= 0) {
-        state.hp = Math.max(0, state.hp - dt * 1.2);
+        state.hp = Math.max(0, state.hp - dt * 1.0);
       } else if (state.food > 50 && state.water > 50 && state.warmth > 40) {
         state.hp = Math.min(100, state.hp + dt * 0.4);
       }
 
-      document.getElementById('bar-hp').style.width = `${state.hp}%`;
-      document.getElementById('bar-food').style.width = `${state.food}%`;
-      document.getElementById('bar-water').style.width = `${state.water}%`;
-      document.getElementById('bar-warmth').style.width = `${state.warmth}%`;
+      // Обновляем DOM раз в 0.2с вместо каждого кадра (экономия CPU)
+      hudTimer += dt;
+      if (hudTimer >= 0.2) {
+        hudTimer = 0;
+        document.getElementById('bar-hp').style.width = `${state.hp}%`;
+        document.getElementById('bar-food').style.width = `${state.food}%`;
+        document.getElementById('bar-water').style.width = `${state.water}%`;
+        document.getElementById('bar-warmth').style.width = `${state.warmth}%`;
 
-      document.getElementById('val-hp').textContent = Math.ceil(state.hp);
-      document.getElementById('val-food').textContent = Math.ceil(state.food);
-      document.getElementById('val-water').textContent = Math.ceil(state.water);
-      document.getElementById('val-warmth').textContent = Math.ceil(state.warmth);
+        document.getElementById('val-hp').textContent = Math.ceil(state.hp);
+        document.getElementById('val-food').textContent = Math.ceil(state.food);
+        document.getElementById('val-water').textContent = Math.ceil(state.water);
+        document.getElementById('val-warmth').textContent = Math.ceil(state.warmth);
 
-      document.getElementById('count-logs').textContent = state.logs;
-      document.getElementById('count-meat').textContent = state.cookedMeat + state.rawMeat;
+        document.getElementById('count-logs').textContent = state.logs;
+        document.getElementById('count-meat').textContent = state.cookedMeat + state.rawMeat;
 
-      const totalMinutes = Math.floor(state.timeOfDay * 24 * 60);
-      const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
-      const mm = String(totalMinutes % 60).padStart(2, '0');
-      const phase = dayFactor > 0.65 ? 'День' : (dayFactor > 0.25 ? 'Сумерки' : 'Ночь');
-      document.getElementById('time-display').textContent = `${hh}:${mm} • ${phase}`;
+        const totalMinutes = Math.floor(state.timeOfDay * 24 * 60);
+        const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+        const mm = String(totalMinutes % 60).padStart(2, '0');
+        const phase = dayFactor > 0.65 ? 'День' : (dayFactor > 0.35 ? 'Сумерки' : 'Ночь');
+        document.getElementById('time-display').textContent = `${hh}:${mm} • ${phase}`;
+      }
     }
 
     // =========================================================
-    // 14. ЗАПУСК И ЗАГРУЗКА АССЕТОВ
+    // 14. ЗАГРУЗКА И ЗАПУСК
     // =========================================================
     function loadModelSafe(url) {
       return new Promise((resolve) => {
-        gltfLoader.load(
-          url,
-          (gltf) => resolve(gltf),
-          undefined,
-          () => resolve(null)
-        );
+        gltfLoader.load(url, (gltf) => resolve(gltf), undefined, () => resolve(null));
       });
     }
 
@@ -2103,7 +1932,7 @@
       const statusEl = document.getElementById('load-status');
       const startBtn = document.getElementById('start-btn');
 
-      statusEl.textContent = 'Загрузка сосен, травы и топора...';
+      statusEl.textContent = 'Загрузка моделей...';
       const [bigPine, smallPine, grassGltf, axeGltf] = await Promise.all([
         loadModelSafe('./models/pine_tree_low-poly (1).glb'),
         loadModelSafe('./models/small_pine.glb'),
@@ -2116,9 +1945,10 @@
       buildViewmodels(axeGltf);
       initWildlife();
 
-      camera.position.set(1.4, getTerrainHeight(1.4, 2.2) + CONFIG.PLAYER_HEIGHT, 2.2);
+      // Ставим игрока лицом к костру и лесу
+      camera.position.set(1.2, getTerrainHeight(1.2, 2.2) + CONFIG.PLAYER_HEIGHT, 2.2);
 
-      statusEl.textContent = 'Лес готов';
+      statusEl.textContent = 'Готово';
       startBtn.disabled = false;
       startBtn.textContent = 'Войти в лес';
 
@@ -2132,10 +1962,21 @@
       });
 
       let lastTime = performance.now();
+      let fpsFrames = 0;
+      let fpsLast = lastTime;
+      const fpsEl = document.getElementById('fps-display');
+
       function animate(now) {
         requestAnimationFrame(animate);
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
+
+        fpsFrames++;
+        if (now - fpsLast >= 500) {
+          fpsEl.textContent = `${Math.round((fpsFrames * 1000) / (now - fpsLast))} FPS`;
+          fpsFrames = 0;
+          fpsLast = now;
+        }
 
         if (state.started) {
           updatePlayer(dt);
@@ -2144,7 +1985,7 @@
           updateContextTarget();
           updateSurvivalAndSky(dt);
         } else {
-          camera.rotation.y = Math.sin(now * 0.00025) * 0.35 + 0.35;
+          camera.rotation.y = Math.sin(now * 0.0003) * 0.35 + 0.35;
           camera.rotation.x = -0.08;
         }
 
